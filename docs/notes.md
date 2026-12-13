@@ -33,3 +33,11 @@ Read from github.com/hydra-db/hydradb (HEAD Dec 11 2026) and github.com/hydra-db
 ## LLM providers
 
 - Groq (Dec 14, 2026): key works. Model id `openai/gpt-oss-120b` (litellm: `groq/openai/gpt-oss-120b`). The OpenAI-compatible endpoint accepts `temperature: 0` and `reasoning_effort: "low"`. Test call: "pong", 76 prompt / 18 completion tokens.
+
+## SelfGraph 0.3.0 (installed, latest release) vs repo main docs
+
+- PyPI `selfgraph==0.3.0` is older than the docs on main. Trust the installed source.
+- `InsertResult` fields: `source_id, source_version, created_at, entities, relations, preferences, decisions, warnings, merges, tiers, source_diff` (no `status`/`outcomes`).
+- `RetrievalResult`: `reason, query, strategy, seeds, subgraph, context, tiers, hubs, evidence, context_records, truncated`.
+- Present on `SelfGraph`: `retrieve, check_answerable(question, terms=, as_of=, known_at=, depth=) -> AnswerabilityReport, diff(since, until=, entity=, cursor=, limit=) -> GraphDiff, find_path, neighbors, search, run_cypher, namespaces`.
+- Smoke (Dec 14): one paragraph in namespace `smoke`, spaCy extraction, retrieve context contains it. spaCy maps verbs to relation types (`FOUND`, `FILE`) and dates become `Thing` entities.

@@ -1,0 +1,129 @@
+"""SelfGraph ingest of MultiHop-RAG articles into HydraDB.
+
+Per article:
+  * insert.text(body, source_id=url, event_time=published_at, metadata=...)  -> chunks + spaCy entities
+  * insert.facts(Article + Publisher entities, PUBLISHED relation at published_at)
+
+Both are idempotent upserts, so re-running skips work already done.
+`python -m petra.graph.ingest --limit 20` is the Phase 1 gate run.
+"""
+from __future__ import annotations
+
+import argparse
+import asyncio
+import hashlib
+import json
+import logging
+import time
+from pathlib import Path
+
+from petra import config
+from petra.graph.store import make_graph
+
+log = logging.getLogger("petra.ingest")
+
+
+def article_id(url: str) -> str:
+    return "article:" + hashlib.sha1(url.encode("utf-8")).hexdigest()[:16]
+
+
+def article_facts(a: dict) -> dict:
+    """Article and Publisher entities linked by PUBLISHED at the publication time."""
+    art_id = article_id(a["url"])
+    return {
+        "entities": [
+            {
+                "id": art_id,
+                "type": "Article",
+                "name": a["title"],
+                "external_ids": {"url": a["url"]},
+                "properties": {
+                    "url": a["url"],
+                    "published_at": a["published_at"],
+                    "date": a["published_at"][:10],
+                    "category": a.get("category") or "",
+                    "author": a.get("author") or "",
+                    "publisher": a["source"],
+                },
+            },
+            {"type": "Publisher", "name": a["source"]},
+        ],
+        "relations": [
+            {
+                "from_entity": {"type": "Publisher", "name": a["source"]},
+                "type": "PUBLISHED",
+                "to_entity": art_id,
+                "event_time": a["published_at"],
+                "properties": {"date": a["published_at"][:10], "url": a["url"]},
+            }
+        ],
+    }
+
+
+async def ingest_article(graph, a: dict) -> dict:
+    t0 = time.perf_counter()
+    txt = await graph.insert.text(
+        a["body"],
+        source_id=a["url"],
+        event_time=a["published_at"],
+        metadata={
+            "title": a["title"],
+            "publisher": a["source"],
+            "category": a.get("category") or "",
+            "author": a.get("author") or "",
+        },
+    )
+    t1 = time.perf_counter()
+    facts = await graph.insert.facts(article_facts(a), source_id=a["url"] + "#meta")
+    t2 = time.perf_counter()
+    return {
+        "url": a["url"],
+        "text_version": txt.source_version,
+        "text_diff": str(txt.source_diff)[:80],
+        "facts_version": facts.source_version,
+        "extraction": txt.tiers.get("extraction"),
+        "entities": len(txt.entities),
+        "relations": len(txt.relations),
+        "text_s": round(t1 - t0, 2),
+        "facts_s": round(t2 - t1, 2),
+        "warnings": sorted({getattr(w, "code", str(w)) for w in txt.warnings}),
+    }
+
+
+async def run(articles: list[dict], namespace: str, log_path: Path | None) -> list[dict]:
+    rows = []
+    async with make_graph(namespace=namespace) as graph:
+        for i, a in enumerate(articles, 1):
+            row = await ingest_article(graph, a)
+            rows.append(row)
+            log.info("[%d/%d] %.1fs text, %.1fs facts, %d ents, %s | %s",
+                     i, len(articles), row["text_s"], row["facts_s"], row["entities"],
+                     row["text_diff"], a["title"][:60])
+            if log_path:
+                with log_path.open("a", encoding="utf-8") as f:
+                    f.write(json.dumps(row) + "\n")
+    return rows
+
+
+def main() -> None:
+    from petra.data import load_corpus
+
+    p = argparse.ArgumentParser()
+    p.add_argument("--limit", type=int, default=None)
+    p.add_argument("--namespace", default=config.SELFGRAPH_NAMESPACE)
+    p.add_argument("--log", default=None)
+    args = p.parse_args()
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
+
+    corpus = load_corpus()
+    arts = corpus[: args.limit] if args.limit else corpus
+    t0 = time.perf_counter()
+    rows = asyncio.run(run(arts, args.namespace, Path(args.log) if args.log else None))
+    total = time.perf_counter() - t0
+    per = total / max(len(rows), 1)
+    log.info("ingested %d articles in %.1fs (%.2fs/article); projected 609: %.1f min",
+             len(rows), total, per, per * 609 / 60)
+
+
+if __name__ == "__main__":
+    main()
