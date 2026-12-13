@@ -1,0 +1,35 @@
+# Notes (things confirmed from source, so the next session doesn't rediscover them)
+
+Read from github.com/hydra-db/hydradb (HEAD Dec 11 2026) and github.com/hydra-db/selfgraph (HEAD Dec 14 2026) on Dec 13, 2026.
+
+## HydraDB 0.5.0 (Docker)
+
+- `docker run` recipe in HydraDB README "Run with Docker"; our `make hydradb-up` follows it, pinned to `:0.5.0`.
+- Docker Desktop (Windows/macOS) maps bind-mount ownership itself; the `chown 10001` step is Linux only.
+- On Windows/Git Bash, docker needs `MSYS_NO_PATHCONV=1` and a `C:/...` host path, or `/data` gets rewritten. The Makefile handles it.
+- `GRAPH_WAL_FLUSH_INTERVAL_MS=1` cuts write latency (SelfGraph docs/backends.md). We set it.
+- Anonymous usage reporting is on by default; we set `GRAPH_USAGE_REPORT_ENABLED=false`.
+- Auth: any non-empty Bolt user, token as password. Token file is random per machine (`.hydradb/auth-token`, gitignored).
+
+## HydraDB Cypher limits that matter (SelfGraph docs/backends.md "Raw Cypher")
+
+- `RETURN` accepts only `alias.property` items and `count(*)`. So `RETURN n`, `labels(n)`, `keys(n)`, `count(n)` do not work.
+- Relations are all `[r:RELATES]` with the type in `r.etype`; typed patterns like `[r:PUBLISHED]` match nothing.
+- Relations keep every version: add `r.is_current = true` for the current one.
+- Raw Cypher is not namespace-scoped: always filter `n.ns = $ns`.
+- SelfGraph id is `n.sid` (`n.id` is HydraDB's internal integer). Full record JSON is in `n.doc`.
+
+## SelfGraph API (confirmed in source/docs)
+
+- `SelfGraph(store=HydraDBStore(uri, auth=("neo4j", token)), namespace=..., extraction="spacy", embedder=...)` (src/selfgraph/client.py).
+- Use as `async with SelfGraph(...) as graph:`.
+- `insert.text(text, source_id=, event_time=, metadata=, chunking=, replace_source=, force=)`. Same text + same event_time + same metadata = no-op.
+- `insert.facts({"entities": [...], "relations": [...]}, source_id=)`. Entity fields: id, type, name, aliases, external_ids, properties. Relation: from_entity, type, to_entity, properties, event_time, evidence. Endpoint may be an id or `{"type", "name"}`.
+- `result.tiers["extraction"]` names the engine (`spacy` / `regex`); warnings `ner_extraction` / `basic_extraction`.
+- `retrieve(...)` returns `reason`, `seeds`, `subgraph`, `context`, `context_records` (`kind, id, text, source_id, ...`), `tiers`.
+- Namespace: `SelfGraph(namespace=...)`; stored on every node as `n.ns`. HydraDB holds one write lease per database, shared across namespaces.
+- Default chunking: 512 tokens, 64 overlap; with the `tokenizer` extra counts are exact (tiktoken cl100k_base, downloaded on first use).
+
+## LLM providers
+
+- Groq (Dec 14, 2026): key works. Model id `openai/gpt-oss-120b` (litellm: `groq/openai/gpt-oss-120b`). The OpenAI-compatible endpoint accepts `temperature: 0` and `reasoning_effort: "low"`. Test call: "pong", 76 prompt / 18 completion tokens.
