@@ -30,9 +30,9 @@ Legend: (M) = Monarch does it. Everything else Claude Code can do in the repo.
 - [x] `make hydradb-up`: token file, store dir, chown to 10001 on Linux, `docker run` of `ghcr.io/hydra-db/hydradb:0.5.0` per the HydraDB README, wait for `curl -fsS http://127.0.0.1:9090/readyz`. Done when: prints READY.
 - [x] `make hydradb-down` uses `docker stop -t 60 hydradb`. `make hydradb-reset` wipes `.hydradb/store`. Done when: both work.
 - [x] Smoke: connect `HydraDBStore` from SelfGraph, `insert.text` one short paragraph with `source_id` and `event_time`, `retrieve` it back. Done when: `result.context` contains the paragraph and `result.warnings`/tiers show spaCy (not regex) extraction.
-- [ ] Ingest 20 MultiHop-RAG articles (temporary quick loader is fine) with `source_id=url`, `event_time=published_at`, metadata. Time it. Done when: 20 in, seconds per article logged.
-- [ ] Inspect what SelfGraph wrote: `MATCH (n) RETURN labels(n), keys(n) LIMIT 25` and a relation sample, through the Neo4j driver against HydraDB. Done when: the real labels and property names are written into `docs/graph-schema.md`.
-- [ ] One hand-written Cypher query on HydraDB returns the 20 articles' publishers and dates. Done when: query and output pasted into `docs/graph-schema.md`.
+- [x] Ingest 20 MultiHop-RAG articles (temporary quick loader is fine) with `source_id=url`, `event_time=published_at`, metadata. Time it. Done when: 20 in, seconds per article logged.
+- [x] Inspect what SelfGraph wrote: `MATCH (n) RETURN labels(n), keys(n) LIMIT 25` and a relation sample, through the Neo4j driver against HydraDB. Done when: the real labels and property names are written into `docs/graph-schema.md`.
+- [x] One hand-written Cypher query on HydraDB returns the 20 articles' publishers and dates. Done when: query and output pasted into `docs/graph-schema.md`.
 
 **Gate 1 (hard, by 1:00 AM Monday):** 20 articles ingested, queried back through Cypher, and the per-article time is known. Projected full ingest (609 × seconds per article) is under 6 hours. If not: post in the organisers' Discord with the error, try `insert.sync` or fewer chunks, and keep working on Phase 2 and 3 meanwhile.
 

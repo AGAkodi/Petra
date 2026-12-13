@@ -33,6 +33,7 @@ def cypher(query: str, **params) -> list[dict]:
     HydraDB's RETURN accepts only `alias.property` items and `count(*)`.
     SelfGraph's raw nodes are not namespace-scoped: filter on `n.ns` yourself.
     """
-    with driver() as d:
-        records, _, _ = d.execute_query(query, params)
-        return [r.data() for r in records]
+    # HydraDB rejects explicit transactions (driver.execute_query / session.execute_read):
+    # use auto-commit session.run.
+    with driver() as d, d.session() as s:
+        return [r.data() for r in s.run(query, params)]

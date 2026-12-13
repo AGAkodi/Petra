@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from datetime import datetime, timezone
 from functools import lru_cache
 
 from petra import config
@@ -20,7 +21,18 @@ def download() -> None:
         if path.exists():
             continue
         ds = load_dataset(DATASET, name, split="train")
-        path.write_text(json.dumps([dict(r) for r in ds], ensure_ascii=False), encoding="utf-8")
+        path.write_text(json.dumps([_plain(dict(r)) for r in ds], ensure_ascii=False), encoding="utf-8")
+
+
+def _plain(v):
+    """JSON-safe copy. `published_at` is a naive timestamp[s] in the dataset: store it as UTC ISO text."""
+    if isinstance(v, datetime):
+        return v.replace(tzinfo=timezone.utc).isoformat()
+    if isinstance(v, dict):
+        return {k: _plain(x) for k, x in v.items()}
+    if isinstance(v, list):
+        return [_plain(x) for x in v]
+    return v
 
 
 @lru_cache(maxsize=1)

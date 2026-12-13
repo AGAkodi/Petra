@@ -41,3 +41,7 @@ Read from github.com/hydra-db/hydradb (HEAD Dec 11 2026) and github.com/hydra-db
 - `RetrievalResult`: `reason, query, strategy, seeds, subgraph, context, tiers, hubs, evidence, context_records, truncated`.
 - Present on `SelfGraph`: `retrieve, check_answerable(question, terms=, as_of=, known_at=, depth=) -> AnswerabilityReport, diff(since, until=, entity=, cursor=, limit=) -> GraphDiff, find_path, neighbors, search, run_cypher, namespaces`.
 - Smoke (Dec 14): one paragraph in namespace `smoke`, spaCy extraction, retrieve context contains it. spaCy maps verbs to relation types (`FOUND`, `FILE`) and dates become `Thing` entities.
+
+## Incidents
+
+- Dec 14 00:32 Lagos: Docker Desktop stopped mid-ingest (backend logged "stopping engine"; other Supabase/decoy stacks were starting at the time). After restart HydraDB answered `/readyz` but every SelfGraph write failed with `Neo.DatabaseError.General.UnknownError: internal query execution error`. Fix: `make hydradb-reset` (wipe store) and re-ingest, as brief section 7 predicts. With 8 GB RAM, keep other Docker stacks stopped during ingest.

@@ -17,6 +17,8 @@ import logging
 import time
 from pathlib import Path
 
+from selfgraph.ids import entity_id
+
 from petra import config
 from petra.graph.store import make_graph
 
@@ -30,6 +32,7 @@ def article_id(url: str) -> str:
 def article_facts(a: dict) -> dict:
     """Article and Publisher entities linked by PUBLISHED at the publication time."""
     art_id = article_id(a["url"])
+    pub_id = entity_id("Publisher", a["source"])  # selfgraph 0.3.0 needs string endpoints
     return {
         "entities": [
             {
@@ -46,11 +49,11 @@ def article_facts(a: dict) -> dict:
                     "publisher": a["source"],
                 },
             },
-            {"type": "Publisher", "name": a["source"]},
+            {"id": pub_id, "type": "Publisher", "name": a["source"]},
         ],
         "relations": [
             {
-                "from_entity": {"type": "Publisher", "name": a["source"]},
+                "from_entity": pub_id,
                 "type": "PUBLISHED",
                 "to_entity": art_id,
                 "event_time": a["published_at"],
