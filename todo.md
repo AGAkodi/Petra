@@ -24,7 +24,7 @@ Legend: (M) = Monarch does it. Everything else Claude Code can do in the repo.
 
 ## Phase 1: Skeleton and the HydraDB + SelfGraph gate (Sun 11:00 PM to Mon 1:00 AM)
 
-- [ ] Create the layout from `CLAUDE.md` (package `petra/`, `Makefile`, `pyproject.toml`, `.env.example`, `.gitignore`, `tests/`). Done when: `make help` lists targets.
+- [x] Create the layout from `CLAUDE.md` (package `petra/`, `Makefile`, `pyproject.toml`, `.env.example`, `.gitignore`, `tests/`). Done when: `make help` lists targets.
 - [ ] `.gitignore` covers `.env`, `.hydradb/`, `data/raw/`, `.venv/`, `cache/`, `demo/ftx/text/`. Done when: `git status` shows none of them after setup.
 - [ ] `make setup`: venv, `pip install "selfgraph[ner]" sentence-transformers litellm neo4j datasets streamlit pytest`, `python -m spacy download en_core_web_sm`, pinned versions written to `requirements.lock`. Done when: `python -c "import selfgraph, spacy; spacy.load('en_core_web_sm')"` succeeds.
 - [ ] `make hydradb-up`: token file, store dir, chown to 10001 on Linux, `docker run` of `ghcr.io/hydra-db/hydradb:0.5.0` per the HydraDB README, wait for `curl -fsS http://127.0.0.1:9090/readyz`. Done when: prints READY.

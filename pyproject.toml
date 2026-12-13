@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "petra"
+version = "0.1.0"
+description = "A time-aware case board for investigators, built on HydraDB and SelfGraph."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "selfgraph[ner,tokenizer]",
+    "neo4j>=5.14",
+    "sentence-transformers",
+    "litellm",
+    "datasets",
+    "streamlit",
+    "python-dotenv",
+    "numpy",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["petra*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

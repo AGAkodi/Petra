@@ -1,0 +1,38 @@
+"""Settings from the environment, and project-wide constants."""
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+ROOT = Path(__file__).resolve().parent.parent
+load_dotenv(ROOT / ".env")
+
+# ---- constants ----------------------------------------------------------
+NULL_ANSWER = "Insufficient information."  # confirmed against the dataset in Phase 2
+EVAL_SEED = int(os.getenv("EVAL_SEED", "42"))
+CONTEXT_TOKEN_CAP = 1000
+
+# ---- HydraDB / SelfGraph ----------------------------------------------------
+HYDRADB_URI = os.getenv("HYDRADB_URI", "bolt://127.0.0.1:7687")
+HYDRADB_TOKEN_FILE = ROOT / os.getenv("HYDRADB_TOKEN_FILE", ".hydradb/auth-token")
+SELFGRAPH_NAMESPACE = os.getenv("SELFGRAPH_NAMESPACE") or "default"
+
+# ---- models ------------------------------------------------------------------
+EMBED_MODEL = os.getenv("EMBED_MODEL", "BAAI/bge-small-en-v1.5")
+LLM_MODEL = os.getenv("LLM_MODEL", "")
+LLM_REASONING = os.getenv("LLM_REASONING", "low")
+LLM_RPM = float(os.getenv("LLM_RPM") or 0) or None
+LLM_TPM = float(os.getenv("LLM_TPM") or 0) or None
+
+# ---- paths ------------------------------------------------------------------
+DATA_RAW = ROOT / "data" / "raw"
+SPLITS_DIR = ROOT / "data" / "splits"
+CACHE_DIR = ROOT / "cache"
+RESULTS_DIR = ROOT / "results"
+
+
+def hydradb_token() -> str:
+    """Read the HydraDB auth token from its file (never logged)."""
+    return HYDRADB_TOKEN_FILE.read_text(encoding="utf-8").strip()
