@@ -27,8 +27,8 @@ Legend: (M) = Monarch does it. Everything else Claude Code can do in the repo.
 - [x] Create the layout from `CLAUDE.md` (package `petra/`, `Makefile`, `pyproject.toml`, `.env.example`, `.gitignore`, `tests/`). Done when: `make help` lists targets.
 - [ ] `.gitignore` covers `.env`, `.hydradb/`, `data/raw/`, `.venv/`, `cache/`, `demo/ftx/text/`. Done when: `git status` shows none of them after setup.
 - [ ] `make setup`: venv, `pip install "selfgraph[ner]" sentence-transformers litellm neo4j datasets streamlit pytest`, `python -m spacy download en_core_web_sm`, pinned versions written to `requirements.lock`. Done when: `python -c "import selfgraph, spacy; spacy.load('en_core_web_sm')"` succeeds.
-- [ ] `make hydradb-up`: token file, store dir, chown to 10001 on Linux, `docker run` of `ghcr.io/hydra-db/hydradb:0.5.0` per the HydraDB README, wait for `curl -fsS http://127.0.0.1:9090/readyz`. Done when: prints READY.
-- [ ] `make hydradb-down` uses `docker stop -t 60 hydradb`. `make hydradb-reset` wipes `.hydradb/store`. Done when: both work.
+- [x] `make hydradb-up`: token file, store dir, chown to 10001 on Linux, `docker run` of `ghcr.io/hydra-db/hydradb:0.5.0` per the HydraDB README, wait for `curl -fsS http://127.0.0.1:9090/readyz`. Done when: prints READY.
+- [x] `make hydradb-down` uses `docker stop -t 60 hydradb`. `make hydradb-reset` wipes `.hydradb/store`. Done when: both work.
 - [ ] Smoke: connect `HydraDBStore` from SelfGraph, `insert.text` one short paragraph with `source_id` and `event_time`, `retrieve` it back. Done when: `result.context` contains the paragraph and `result.warnings`/tiers show spaCy (not regex) extraction.
 - [ ] Ingest 20 MultiHop-RAG articles (temporary quick loader is fine) with `source_id=url`, `event_time=published_at`, metadata. Time it. Done when: 20 in, seconds per article logged.
 - [ ] Inspect what SelfGraph wrote: `MATCH (n) RETURN labels(n), keys(n) LIMIT 25` and a relation sample, through the Neo4j driver against HydraDB. Done when: the real labels and property names are written into `docs/graph-schema.md`.
