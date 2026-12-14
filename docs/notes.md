@@ -55,3 +55,12 @@ Read from github.com/hydra-db/hydradb (HEAD Dec 11 2026) and github.com/hydra-db
 - `published_at` is `timestamp[s]` with no zone in HF; stored as UTC ISO (`+00:00`).
 - No id field: question id = position in HF order (`q0000`..`q2555`). Split files store a query hash per id to catch reordering.
 - Splits (seed 42, largest-remainder stratification): test 300 = 96 inference / 101 comparison / 35 null / 68 temporal; dev 60 = 19/20/7/14; nested test subset_200 = 64/67/23/46. No overlap. `write_splits` refuses to overwrite a differing file.
+
+## Fair-baseline decisions (Phase 3)
+
+- One passage format for every system, from `petra/prompt.py`: `[publisher | date | title]` then the text. CLAUDE.md wrote the baseline header as `title | publisher | date`; we use one shared format instead so neither side gets a formatting edge.
+- Context cap: 1,024 cl100k tokens for every system (`CONTEXT_TOKEN_CAP`), applied by the shared `build_context`. Baseline chunks are 256 tokens *including* the header (32-token overlap), so top 4 fills the cap.
+- Tokenizer: tiktoken `cl100k_base`, the same one SelfGraph uses with its `tokenizer` extra.
+- LLM: `max_tokens=300` (answer + low reasoning), temperature 0, `reasoning_effort=low`, cached per (model, system, messages, settings).
+- Official metric = MultiHop-RAG `qa_evaluate.py`: lowercased whitespace-token intersection between prediction and gold. Lenient. Strict = exact match after lowercasing, removing punctuation and a/an/the.
+- litellm price table (read Dec 14, 2026, litellm 1.113.4; to be checked against provider pages in Phase 6): Groq gpt-oss-120b $0.15/M in, $0.60/M out; Cerebras gpt-oss-120b $0.35/M in, $0.75/M out.

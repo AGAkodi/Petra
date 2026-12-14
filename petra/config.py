@@ -12,7 +12,7 @@ load_dotenv(ROOT / ".env")
 # ---- constants ----------------------------------------------------------
 NULL_ANSWER = "Insufficient information."  # confirmed against the dataset in Phase 2
 EVAL_SEED = int(os.getenv("EVAL_SEED", "42"))
-CONTEXT_TOKEN_CAP = 1000
+CONTEXT_TOKEN_CAP = 1024  # = 4 baseline chunks of 256 tokens; same cap for every system
 
 # ---- HydraDB / SelfGraph ----------------------------------------------------
 HYDRADB_URI = os.getenv("HYDRADB_URI", "bolt://127.0.0.1:7687")

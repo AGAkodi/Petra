@@ -88,16 +88,21 @@ data: ## Download MultiHop-RAG (corpus + queries) to data/raw
 splits: data ## Build seeded dev/test splits (refuses to change committed ones)
 	$(PY) -m petra.data splits
 
-index: ## Build the baseline embedding index (Phase 3)
-	@echo "not implemented yet (Phase 3)"; exit 1
+index: cache/index/meta.json ## Build the baseline embedding index (bge-small, all 609 articles)
+
+cache/index/meta.json: data/raw/corpus.json petra/baseline/chunk.py
+	$(PY) -m petra.baseline.index
+
+data/raw/corpus.json:
+	$(PY) -m petra.data data
 
 ingest: .stamps/ingest-default ## SelfGraph ingest of all 609 articles into HydraDB (resumable)
 
 .stamps/ingest-default:
 	set -o pipefail; $(PY) -m petra.graph.ingest --namespace default --log results/ingest.jsonl --stamp $@ 2>&1 | tee -a results/ingest.log
 
-eval: ## Run systems on a split and write results/results.md (Phase 6). N=, SYSTEM=, SPLIT=
-	@echo "not implemented yet (Phase 6)"; exit 1
+eval: index ## Run systems on a split and score. N= (300|all|20), SYSTEM= (all|baseline|graph_only|hybrid), SPLIT= (test|dev)
+	$(PY) -m petra.eval.run --system $(SYSTEM) --split $(SPLIT) --n $(N)
 
 report: ## Regenerate results/results.md from saved answers, no LLM calls (Phase 6)
 	@echo "not implemented yet (Phase 6)"; exit 1

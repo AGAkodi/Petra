@@ -1,0 +1,88 @@
+2026-12-14 12:00:02,835 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:00:05,243 INFO [1/609] 31.2s text, 0.3s facts, 70 ents, None | 200+ of the best deals from Amazon's Cyber Monday sale
+2026-12-14 12:00:07,495 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:00:11,204 INFO [2/609] 5.3s text, 0.6s facts, 93 ents, None | ASX set to drop as Wall Street’s September slump deepens
+2026-12-14 12:00:14,358 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:00:18,957 INFO [3/609] 5.5s text, 2.3s facts, 60 ents, None | Amazon sellers sound off on the FTC's 'long-overdue' antitru
+2026-12-14 12:00:20,399 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:00:22,736 INFO [4/609] 3.5s text, 0.3s facts, 98 ents, None | Christmas Day preview: 49ers, Ravens square off in potential
+2026-12-14 12:00:26,758 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:00:31,066 INFO [5/609] 7.9s text, 0.4s facts, 224 ents, None | Raiders vs. Lions live score, updates, highlights from NFL '
+2026-12-14 12:00:32,735 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:00:34,376 INFO [6/609] 3.0s text, 0.3s facts, 97 ents, None | UTSA vs. Marshall odds, props, predictions: Roadrunners lay 
+2026-12-14 12:00:35,898 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:00:37,400 INFO [7/609] 2.8s text, 0.3s facts, 77 ents, None | North Texas vs. SMU odds, props, predictions: Red hot Mustan
+2026-12-14 12:00:39,340 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:00:40,478 INFO [8/609] 2.8s text, 0.3s facts, 73 ents, None | How Did the Houston Astros Cheat in 2017? Everything to Know
+2026-12-14 12:00:44,371 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:00:47,022 INFO [9/609] 6.2s text, 0.3s facts, 199 ents, None | Which M.L.B. Playoff Team Has the Most Daunting Home Field? 
+2026-12-14 12:00:48,567 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:00:50,417 INFO [10/609] 2.6s text, 0.8s facts, 67 ents, None | SBF Trial: The latest updates from the FTX collapse’s courtr
+2026-12-14 12:00:52,448 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:00:54,514 INFO [11/609] 3.8s text, 0.3s facts, 81 ents, None | SBF’s trial starts soon, but how did he — and FTX — get here
+2026-12-14 12:00:56,570 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:00:58,242 INFO [12/609] 3.4s text, 0.3s facts, 83 ents, None | Sam Altman backs teens’ startup, Google unveils the Pixel 8 
+2026-12-14 12:00:59,497 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:01:00,161 INFO [13/609] 1.7s text, 0.2s facts, 46 ents, None | Leaky defence ‘isn’t good enough’ and ‘scars’ grow from thro
+2026-12-14 12:01:01,730 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:01:03,190 INFO [14/609] 2.6s text, 0.4s facts, 56 ents, None | Manchester United face Galatasaray with high hopes but bad m
+2026-12-14 12:01:04,592 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:01:05,300 INFO [15/609] 1.9s text, 0.2s facts, 41 ents, None | Apple defends Google Search deal in court: ‘There wasn’t a v
+2026-12-14 12:01:07,471 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:01:08,325 INFO [16/609] 2.8s text, 0.2s facts, 89 ents, None | More from the US v Google trial: vertical search, pre-instal
+2026-12-14 12:01:10,870 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:01:12,236 INFO [17/609] 3.7s text, 0.2s facts, 112 ents, None | How to choose the best class for you in Baldur’s Gate 3
+2026-12-14 12:01:14,393 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:01:15,238 INFO [18/609] 2.8s text, 0.2s facts, 69 ents, None | The best Warlock subclass, feats, and build in Baldur’s Gate
+2026-12-14 12:01:16,931 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:01:17,717 INFO [19/609] 2.3s text, 0.2s facts, 55 ents, None | A timeline of Will Smith and Jada Pinkett Smith’s relationsh
+2026-12-14 12:01:19,362 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:01:20,317 INFO [20/609] 2.4s text, 0.2s facts, 105 ents, None | Country music couples Tim McGraw, Faith Hill and Garth Brook
+2026-12-14 12:01:22,911 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:01:41,180 INFO [21/609] 11.9s text, 9.0s facts, 28 ents, None | At 37, Alexandra found herself broke, heartbroken and living
+2026-12-14 12:01:45,076 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:01:50,583 INFO [22/609] 8.2s text, 1.2s facts, 54 ents, None | Fans spot Travis Kelce wearing Taylor Swift-themed friendshi
+2026-12-14 12:01:52,572 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:01:57,119 INFO [23/609] 4.9s text, 1.6s facts, 92 ents, None | THE GREATEST! Boks beat All Blacks in instant classic to cla
+2026-12-14 12:01:59,017 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:02:01,452 INFO [24/609] 3.5s text, 0.8s facts, 44 ents, None | ‘It happens’: All Blacks defend star centre after spray as C
+2026-12-14 12:02:03,051 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:02:06,377 INFO [25/609] 3.4s text, 1.5s facts, 59 ents, None | After warning, the EU opens investigation into X over allege
+2026-12-14 12:02:10,278 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:02:11,923 INFO [26/609] 5.0s text, 0.6s facts, 45 ents, None | EU fires urgent warning at Elon Musk’s X over illegal conten
+2026-12-14 12:02:13,890 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:02:18,803 INFO [27/609] 4.8s text, 2.1s facts, 45 ents, None | Why Mozilla is betting on a decentralized social networking 
+2026-12-14 12:02:23,003 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:02:25,939 INFO [28/609] 6.4s text, 0.8s facts, 207 ents, None | How ego and fear fuelled the rise of artificial intelligence
+2026-12-14 12:02:27,458 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:02:30,378 INFO [29/609] 3.3s text, 1.1s facts, 81 ents, None | ASX set for bright start despite Wall Street slip; $A drops
+2026-12-14 12:02:31,735 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:02:33,865 INFO [30/609] 2.9s text, 0.6s facts, 88 ents, None | ASX set to open higher as Wall Street rebounds; $A rises
+2026-12-14 12:02:35,202 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:02:40,450 INFO [31/609] 5.7s text, 0.9s facts, 64 ents, None | SBF, riding high on FTX, reportedly offered $5B to Trump to 
+2026-12-14 12:02:41,439 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:02:43,598 INFO [32/609] 2.5s text, 0.7s facts, 57 ents, None | Is Sam Bankman-Fried a bad ‘man’ or a good ‘boy’? Lawyers sw
+2026-12-14 12:02:44,894 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:02:48,064 INFO [33/609] 3.5s text, 1.0s facts, 38 ents, None | Is Google Search better than the rest? And is that fair?
+2026-12-14 12:02:49,291 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:02:51,350 INFO [34/609] 2.4s text, 0.9s facts, 68 ents, None | News publisher files class action antitrust suit against Goo
+2026-12-14 12:02:54,037 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:02:56,840 INFO [35/609] 4.6s text, 0.9s facts, 134 ents, None | Chiefs vs. Packers live score, updates, highlights from NFL 
+2026-12-14 12:03:01,603 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:03:07,374 INFO [36/609] 9.6s text, 0.9s facts, 234 ents, None | Jaguars vs. Saints live score, updates, highlights from NFL 
+2026-12-14 12:03:10,389 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:03:12,741 INFO [37/609] 4.4s text, 1.0s facts, 50 ents, None | Jada Pinkett Smith and Will Smith have been separated since 
+2026-12-14 12:03:18,146 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:03:30,056 INFO [38/609] 16.9s text, 0.5s facts, 176 ents, None | Vikings vs. Broncos live score, updates, highlights from NFL
+2026-12-14 12:03:32,066 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:03:35,034 INFO [39/609] 4.4s text, 0.5s facts, 79 ents, None | There’s something going on with AI startups in France
+2026-12-14 12:03:36,670 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:03:40,040 INFO [40/609] 4.3s text, 0.7s facts, 22 ents, None | Amazon’s iRobot purchase sucks up formal competition concern
+2026-12-14 12:03:41,678 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:03:44,852 INFO [41/609] 3.7s text, 1.1s facts, 100 ents, None | NFL standings: Updated AFC, NFC playoff picture for Week 13 
+2026-12-14 12:03:48,877 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:03:52,896 INFO [42/609] 7.5s text, 0.5s facts, 217 ents, None | Chicago Fire vs Inter Miami live score, result, updates, hig
+2026-12-14 12:03:54,267 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:03:56,978 INFO [43/609] 3.2s text, 0.9s facts, 69 ents, None | What to know about Fortnite maker Epic Games’ antitrust batt
+2026-12-14 12:03:58,115 WARNING ner_extraction: extracted without an LLM using spaCy NER; for model-based extraction, pass llm= to SelfGraph (or set SELFGRAPH_LLM_PROVIDER and SELFGRAPH_LLM_MODEL)
+2026-12-14 12:03:59,906 INFO [44/609] 2.2s text, 0.7s facts, 64 ents, None | Founders, are events useful?
