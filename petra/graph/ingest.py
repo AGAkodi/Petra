@@ -93,11 +93,25 @@ async def ingest_article(graph, a: dict) -> dict:
     }
 
 
+async def ingest_with_retry(graph, a: dict, tries: int = 4) -> dict:
+    """Retry transient store errors (HydraDB/Docker hiccups) with backoff; re-inserts are idempotent."""
+    for attempt in range(tries):
+        try:
+            return await ingest_article(graph, a)
+        except Exception as e:  # noqa: BLE001 - logged and re-raised after the last try
+            if attempt == tries - 1:
+                raise
+            wait = 5 * 3 ** attempt
+            log.warning("retry %d for %s after %s: %s", attempt + 1, a["url"], type(e).__name__, str(e)[:160])
+            await asyncio.sleep(wait)
+    raise AssertionError("unreachable")
+
+
 async def run(articles: list[dict], namespace: str, log_path: Path | None) -> list[dict]:
     rows = []
     async with make_graph(namespace=namespace) as graph:
         for i, a in enumerate(articles, 1):
-            row = await ingest_article(graph, a)
+            row = await ingest_with_retry(graph, a)
             rows.append(row)
             log.info("[%d/%d] %.1fs text, %.1fs facts, %d ents, %s | %s",
                      i, len(articles), row["text_s"], row["facts_s"], row["entities"],
@@ -114,9 +128,10 @@ def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--limit", type=int, default=None)
     p.add_argument("--namespace", default=config.SELFGRAPH_NAMESPACE)
-    p.add_argument("--log", default=None)
+    p.add_argument("--log", default=None, help="append one JSON line per article")
+    p.add_argument("--stamp", default=None, help="write this file when every article is in")
     args = p.parse_args()
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
     corpus = load_corpus()
     arts = corpus[: args.limit] if args.limit else corpus
@@ -126,6 +141,11 @@ def main() -> None:
     per = total / max(len(rows), 1)
     log.info("ingested %d articles in %.1fs (%.2fs/article); projected 609: %.1f min",
              len(rows), total, per, per * 609 / 60)
+    if args.stamp and len(rows) == len(arts):
+        stamp = Path(args.stamp)
+        stamp.parent.mkdir(parents=True, exist_ok=True)
+        stamp.write_text(json.dumps({"namespace": args.namespace, "articles": len(rows),
+                                     "seconds": round(total, 1)}) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

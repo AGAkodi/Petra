@@ -91,8 +91,10 @@ splits: data ## Build seeded dev/test splits (refuses to change committed ones)
 index: ## Build the baseline embedding index (Phase 3)
 	@echo "not implemented yet (Phase 3)"; exit 1
 
-ingest: ## SelfGraph ingest of all 609 articles (Phase 4)
-	@echo "not implemented yet (Phase 4)"; exit 1
+ingest: .stamps/ingest-default ## SelfGraph ingest of all 609 articles into HydraDB (resumable)
+
+.stamps/ingest-default:
+	set -o pipefail; $(PY) -m petra.graph.ingest --namespace default --log results/ingest.jsonl --stamp $@ 2>&1 | tee -a results/ingest.log
 
 eval: ## Run systems on a split and write results/results.md (Phase 6). N=, SYSTEM=, SPLIT=
 	@echo "not implemented yet (Phase 6)"; exit 1
