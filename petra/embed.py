@@ -13,9 +13,16 @@ QUERY_INSTRUCTION = "Represent this sentence for searching relevant passages: "
 
 @lru_cache(maxsize=1)
 def model():
+    import os
+
     from sentence_transformers import SentenceTransformer
 
-    return SentenceTransformer(config.EMBED_MODEL, device="cpu")
+    try:  # use the local copy once it is cached; avoids network checks on every load
+        os.environ["HF_HUB_OFFLINE"] = "1"
+        return SentenceTransformer(config.EMBED_MODEL, device="cpu")
+    except OSError:
+        os.environ["HF_HUB_OFFLINE"] = "0"
+        return SentenceTransformer(config.EMBED_MODEL, device="cpu")
 
 
 def embed_passages(texts: list[str], batch_size: int = 32) -> np.ndarray:

@@ -56,10 +56,10 @@ Legend: (M) = Monarch does it. Everything else Claude Code can do in the repo.
 - [x] Disk cache keyed by (model, system, prompt hash) under `cache/llm/`, so reruns and restarts don't spend quota. Done when: a second identical call returns instantly from cache.
 - [ ] `petra/prompt.py`: one shared prompt and one-line answer format (yes/no, a name, before/after style, or "Insufficient information."). Done when: both systems import it and nothing else defines a prompt.
 - [x] Baseline chunker: 256-token chunks with a header line `title | publisher | date`. Done when: unit test checks header and size.
-- [ ] Baseline index: `BAAI/bge-small-en-v1.5` embeddings of all chunks saved to `cache/index/`. Done when: `make index` builds it and reports time.
-- [ ] `baseline.answer(q)`: top 4 chunks, shared prompt, returns the `Answer` object with sources. Done when: answers 10 dev questions end to end on Groq.
-- [ ] `petra/eval/run.py` skeleton: runs a system over a split, writes one JSON line per question to `results/answers/<run_id>/<system>.jsonl` as it goes, skips ids already written (resume). Done when: kill mid-run and restart continues where it stopped.
-- [ ] `petra/eval/score.py`: strict normalised match and the official word-overlap metric. Done when: unit tests cover both on hand-made examples.
+- [x] Baseline index: `BAAI/bge-small-en-v1.5` embeddings of all chunks saved to `cache/index/`. Done when: `make index` builds it and reports time.
+- [x] `baseline.answer(q)`: top 4 chunks, shared prompt, returns the `Answer` object with sources. Done when: answers 10 dev questions end to end on Groq.
+- [x] `petra/eval/run.py` skeleton: runs a system over a split, writes one JSON line per question to `results/answers/<run_id>/<system>.jsonl` as it goes, skips ids already written (resume). Done when: kill mid-run and restart continues where it stopped.
+- [x] `petra/eval/score.py`: strict normalised match and the official word-overlap metric. Done when: unit tests cover both on hand-made examples.
 
 **Gate 3:** `make eval SYSTEM=baseline SPLIT=dev N=10` answers 10 questions with tokens and time logged, and scores them.
 

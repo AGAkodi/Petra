@@ -60,7 +60,7 @@ hydradb-up: ## Start HydraDB 0.5.0 in Docker and wait for /readyz
 	  -e GRAPH_ADVERTISED_BOLT_ADDR=127.0.0.1:7687 \
 	  -e GRAPH_BOLT_NODE_ADDRESSES=node-0=127.0.0.1:7687 \
 	  -e GRAPH_AUTH_TOKEN_FILE=/run/secrets/auth-token -e GRAPH_ALLOW_PLAINTEXT=true \
-	  -e GRAPH_WAL_FLUSH_INTERVAL_MS=1 -e GRAPH_USAGE_REPORT_ENABLED=false \
+	  -e GRAPH_WAL_FLUSH_INTERVAL_MS=1 -e GRAPH_USAGE_REPORT_ENABLED=false -e GRAPH_MAX_QUERY_RUNTIME_MS=120000 \
 	  $(HYDRADB_IMAGE) >/dev/null; fi
 	@for i in $$(seq 1 90); do \
 	  if curl -fsS http://127.0.0.1:9090/readyz >/dev/null 2>&1; then echo READY; exit 0; fi; sleep 1; done; \

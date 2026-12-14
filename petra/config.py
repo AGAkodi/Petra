@@ -8,6 +8,8 @@ from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT / ".env")
+# litellm ships a price table; don't fetch the live one on every start
+os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")
 
 # ---- constants ----------------------------------------------------------
 NULL_ANSWER = "Insufficient information."  # confirmed against the dataset in Phase 2

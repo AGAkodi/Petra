@@ -35,6 +35,16 @@ def load_system(name: str):
     return getattr(m, attr) if attr else m.answer
 
 
+def warm_up(system: str) -> None:
+    """Load the embedder and (for graph systems) open connections before any timing starts."""
+    from petra.embed import embed_query
+
+    embed_query("warm up")
+    mod = importlib.import_module(SYSTEMS[system].partition(":")[0])
+    if hasattr(mod, "warm_up"):
+        mod.warm_up()
+
+
 def run_id(split: str) -> str:
     slug = re.sub(r"[^a-z0-9]+", "-", config.LLM_MODEL.lower()).strip("-") or "nomodel"
     return f"{split}_{slug}"
@@ -60,6 +70,8 @@ def run(system: str, split: str, n: int | None, rid: str | None = None) -> Path:
     log.info("%s on %s (%d questions): %d done, %d to go -> %s", system, split, len(questions),
              len(done), len(todo), path)
     answer = load_system(system) if todo else None
+    if todo:
+        warm_up(system)  # one-off model loads are not per-question latency
     for i, q in enumerate(todo, 1):
         t0 = time.perf_counter()
         a = answer(q["query"])  # the question text only: no type, no gold
