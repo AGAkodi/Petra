@@ -1,0 +1,254 @@
+{
+ "dataset": "yixuantt/MultiHopRAG",
+ "seed": 42,
+ "stratified_by": "question_type",
+ "size": 60,
+ "per_type": {
+  "inference_query": 19,
+  "comparison_query": 20,
+  "null_query": 7,
+  "temporal_query": 14
+ },
+ "questions": [
+  {
+   "id": "q0053",
+   "query_sha": "fa714a2f5415"
+  },
+  {
+   "id": "q0083",
+   "query_sha": "aa11f2312e46"
+  },
+  {
+   "id": "q0091",
+   "query_sha": "1daab82d7c8c"
+  },
+  {
+   "id": "q0129",
+   "query_sha": "8292635c58e4"
+  },
+  {
+   "id": "q0136",
+   "query_sha": "027c4406bb87"
+  },
+  {
+   "id": "q0138",
+   "query_sha": "0c0e689a9056"
+  },
+  {
+   "id": "q0140",
+   "query_sha": "982126dee0a4"
+  },
+  {
+   "id": "q0157",
+   "query_sha": "0dff3d635abc"
+  },
+  {
+   "id": "q0158",
+   "query_sha": "b12aee5d5218"
+  },
+  {
+   "id": "q0165",
+   "query_sha": "a8d41c2bdab8"
+  },
+  {
+   "id": "q0255",
+   "query_sha": "3f954abbcc8a"
+  },
+  {
+   "id": "q0309",
+   "query_sha": "49ddf291bc84"
+  },
+  {
+   "id": "q0321",
+   "query_sha": "e42de61c38a9"
+  },
+  {
+   "id": "q0356",
+   "query_sha": "4252bdaf5890"
+  },
+  {
+   "id": "q0360",
+   "query_sha": "7ed3ed67a4a1"
+  },
+  {
+   "id": "q0377",
+   "query_sha": "70634241a158"
+  },
+  {
+   "id": "q0415",
+   "query_sha": "e9a61c946dc0"
+  },
+  {
+   "id": "q0441",
+   "query_sha": "ed90cc7723e6"
+  },
+  {
+   "id": "q0456",
+   "query_sha": "30c77122cb82"
+  },
+  {
+   "id": "q0463",
+   "query_sha": "ed96b67bc3c8"
+  },
+  {
+   "id": "q0512",
+   "query_sha": "78d94994ed74"
+  },
+  {
+   "id": "q0536",
+   "query_sha": "57bda8b276b4"
+  },
+  {
+   "id": "q0551",
+   "query_sha": "202c0d835f0d"
+  },
+  {
+   "id": "q0606",
+   "query_sha": "b6008224caa6"
+  },
+  {
+   "id": "q0678",
+   "query_sha": "359dfe23015f"
+  },
+  {
+   "id": "q0713",
+   "query_sha": "306f9da5e9e7"
+  },
+  {
+   "id": "q0777",
+   "query_sha": "cb413bf4b2bb"
+  },
+  {
+   "id": "q0788",
+   "query_sha": "bfd5c2b2222e"
+  },
+  {
+   "id": "q0791",
+   "query_sha": "20628537d00a"
+  },
+  {
+   "id": "q0815",
+   "query_sha": "09b478db5759"
+  },
+  {
+   "id": "q0816",
+   "query_sha": "504bf6520a79"
+  },
+  {
+   "id": "q0907",
+   "query_sha": "baa03a3ddf24"
+  },
+  {
+   "id": "q0957",
+   "query_sha": "b18577f6a9dc"
+  },
+  {
+   "id": "q1165",
+   "query_sha": "02899e01b5cf"
+  },
+  {
+   "id": "q1214",
+   "query_sha": "d7aaad823d49"
+  },
+  {
+   "id": "q1239",
+   "query_sha": "e046cc9c0a15"
+  },
+  {
+   "id": "q1297",
+   "query_sha": "2631d006cccc"
+  },
+  {
+   "id": "q1299",
+   "query_sha": "b84f6a5f1125"
+  },
+  {
+   "id": "q1352",
+   "query_sha": "6db358b1d827"
+  },
+  {
+   "id": "q1371",
+   "query_sha": "3f3a1eff92ec"
+  },
+  {
+   "id": "q1535",
+   "query_sha": "7c0d04611a73"
+  },
+  {
+   "id": "q1565",
+   "query_sha": "00bcb273add8"
+  },
+  {
+   "id": "q1566",
+   "query_sha": "340116b5b37f"
+  },
+  {
+   "id": "q1671",
+   "query_sha": "397833359a1d"
+  },
+  {
+   "id": "q1793",
+   "query_sha": "49d40220589f"
+  },
+  {
+   "id": "q2009",
+   "query_sha": "db0aa3a29a4a"
+  },
+  {
+   "id": "q2032",
+   "query_sha": "1c6b36dd084a"
+  },
+  {
+   "id": "q2062",
+   "query_sha": "7c9b9937ffe6"
+  },
+  {
+   "id": "q2093",
+   "query_sha": "ae1888c4666f"
+  },
+  {
+   "id": "q2106",
+   "query_sha": "ebe8ff7ef7df"
+  },
+  {
+   "id": "q2192",
+   "query_sha": "1a6aec3a3f31"
+  },
+  {
+   "id": "q2272",
+   "query_sha": "d0fdcd11eca5"
+  },
+  {
+   "id": "q2311",
+   "query_sha": "12b9416cf2b0"
+  },
+  {
+   "id": "q2336",
+   "query_sha": "2a67b288ee24"
+  },
+  {
+   "id": "q2369",
+   "query_sha": "743f5c958322"
+  },
+  {
+   "id": "q2413",
+   "query_sha": "134c1c2efb80"
+  },
+  {
+   "id": "q2422",
+   "query_sha": "e29a6000e322"
+  },
+  {
+   "id": "q2487",
+   "query_sha": "b42c46f442df"
+  },
+  {
+   "id": "q2506",
+   "query_sha": "35ff861e8427"
+  },
+  {
+   "id": "q2517",
+   "query_sha": "1fbff35ceee3"
+  }
+ ]
+}

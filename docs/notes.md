@@ -45,3 +45,13 @@ Read from github.com/hydra-db/hydradb (HEAD Dec 11 2026) and github.com/hydra-db
 ## Incidents
 
 - Dec 14 00:32 Lagos: Docker Desktop stopped mid-ingest (backend logged "stopping engine"; other Supabase/decoy stacks were starting at the time). After restart HydraDB answered `/readyz` but every SelfGraph write failed with `Neo.DatabaseError.General.UnknownError: internal query execution error`. Fix: `make hydradb-reset` (wipe store) and re-ingest, as brief section 7 predicts. With 8 GB RAM, keep other Docker stacks stopped during ingest.
+
+## MultiHop-RAG (confirmed on load, Dec 14)
+
+- 609 articles, 2,556 questions. Field names exactly as brief section 6.1. 49 publishers; 64 articles have author `None`.
+- `question_type` values: `inference_query` 816, `comparison_query` 856, `temporal_query` 583, `null_query` 301.
+- Null gold answer is exactly `Insufficient information.` (all 301), with empty `evidence_list`.
+- Gold answers are short: inference is a name (271 are "Sam Bankman-Fried", 211 "Google"); comparison/temporal are mostly Yes/no but also `Consistent`, `Agree`, `Similar`, `Before`, `True`, `Agreement`, with "no" often lowercase. Prompt must allow these.
+- `published_at` is `timestamp[s]` with no zone in HF; stored as UTC ISO (`+00:00`).
+- No id field: question id = position in HF order (`q0000`..`q2555`). Split files store a query hash per id to catch reordering.
+- Splits (seed 42, largest-remainder stratification): test 300 = 96 inference / 101 comparison / 35 null / 68 temporal; dev 60 = 19/20/7/14; nested test subset_200 = 64/67/23/46. No overlap. `write_splits` refuses to overwrite a differing file.

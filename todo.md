@@ -40,10 +40,10 @@ Legend: (M) = Monarch does it. Everything else Claude Code can do in the repo.
 
 ## Phase 2: Data and splits (Mon 1:00 AM to 1:30 AM)
 
-- [ ] `make data`: download `yixuantt/MultiHopRAG` (configs `corpus` and `MultiHopRAG`) to `data/raw/`. Done when: 609 articles and 2,556 questions load.
-- [ ] Confirm field names (`title, body, source, published_at, url, category, author`; `query, answer, question_type, evidence_list`) and the exact `question_type` values. Done when: `petra/data.py` uses the real names and a test asserts the counts.
-- [ ] Confirm the gold answer string for null questions (expected "Insufficient information."). Done when: constant set in config and a test checks it.
-- [ ] `make splits`: seed 42, stratified by type, 60 dev and 300 test (200-question test subset also defined for the Ollama path), no overlap. Ids saved to `data/splits/dev.json` and `data/splits/test.json`, committed. Done when: test proves no overlap and counts per type match (about 96 / 100 / 68 / 36 for test).
+- [x] `make data`: download `yixuantt/MultiHopRAG` (configs `corpus` and `MultiHopRAG`) to `data/raw/`. Done when: 609 articles and 2,556 questions load.
+- [x] Confirm field names (`title, body, source, published_at, url, category, author`; `query, answer, question_type, evidence_list`) and the exact `question_type` values. Done when: `petra/data.py` uses the real names and a test asserts the counts.
+- [x] Confirm the gold answer string for null questions (expected "Insufficient information."). Done when: constant set in config and a test checks it.
+- [x] `make splits`: seed 42, stratified by type, 60 dev and 300 test (200-question test subset also defined for the Ollama path), no overlap. Ids saved to `data/splits/dev.json` and `data/splits/test.json`, committed. Done when: test proves no overlap and counts per type match (about 96 / 100 / 68 / 36 for test).
 - [ ] Search the corpus for "FTX" and "Bankman-Fried". Done when: count and article list written to `demo/ftx/corpus-coverage.md`. This decides Phase 7's data source.
 
 **Gate 2:** loader and splits committed and tested. Split files never change after this point (changing them invalidates every result).

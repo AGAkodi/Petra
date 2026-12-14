@@ -82,11 +82,11 @@ hydradb-logs: ## Tail HydraDB container logs
 smoke: ## SelfGraph -> HydraDB smoke test (one paragraph in, retrieved back)
 	$(PY) -m petra.graph.smoke
 
-data: ## Download MultiHop-RAG to data/raw (Phase 2)
-	@echo "not implemented yet (Phase 2)"; exit 1
+data: ## Download MultiHop-RAG (corpus + queries) to data/raw
+	$(PY) -m petra.data data
 
-splits: ## Build seeded dev/test splits (Phase 2)
-	@echo "not implemented yet (Phase 2)"; exit 1
+splits: data ## Build seeded dev/test splits (refuses to change committed ones)
+	$(PY) -m petra.data splits
 
 index: ## Build the baseline embedding index (Phase 3)
 	@echo "not implemented yet (Phase 3)"; exit 1
