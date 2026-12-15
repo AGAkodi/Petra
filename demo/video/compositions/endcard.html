@@ -23,11 +23,11 @@
       const tl = gsap.timeline({ paused: true });
       // the stone fills from the bottom up, like ink rising
       tl.fromTo("#en-ghost", { opacity: 0 }, { opacity: 0.12, duration: 0.2 }, 0.05);
-      tl.fromTo("#en-mark", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.8, ease: "power2.inOut" }, 0.2);
+      tl.fromTo("#en-mark", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.0, ease: "power2.inOut" }, 0.2);
       // wordmark wipes in beside it
-      tl.fromTo("#en-markwrap", { x: 172 }, { x: 0, duration: 0.6, ease: "expo.out" }, 1.05);
-      tl.fromTo("#en-word", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.6, ease: "expo.out" }, 1.05);
-      tl.fromTo("#en-cta", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, 1.55);
+      tl.fromTo("#en-markwrap", { x: 172 }, { x: 0, duration: 0.8, ease: "expo.out" }, 1.0);
+      tl.fromTo("#en-word", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.8, ease: "expo.out" }, 1.0);
+      tl.fromTo("#en-cta", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power2.out" }, 1.9);
       window.__timelines["endcard"] = tl;
     })();
   </script>

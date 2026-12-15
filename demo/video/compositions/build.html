@@ -22,15 +22,15 @@
       const fmt = v => Math.round(v).toLocaleString("en-US");
       const count = (id, to, at) => {
         const s = { v: 0 }, el = document.getElementById(id);
-        tl.fromTo(s, { v: 0 }, { v: to, duration: 0.9, ease: "expo.out", onUpdate: () => { el.textContent = fmt(s.v); } }, at);
+        tl.fromTo(s, { v: 0 }, { v: to, duration: 1.6, ease: "expo.out", onUpdate: () => { el.textContent = fmt(s.v); } }, at);
       };
-      tl.fromTo("#bu-kicker", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0.05);
+      tl.fromTo("#bu-kicker", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.2);
       ["#bu-c1", "#bu-c2", "#bu-c3"].forEach((c, i) =>
-        tl.fromTo(c, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 0.15 + i * 0.12));
-      count("bu-n1", 609, 0.15);
-      count("bu-n2", 30102, 0.27);
-      tl.set("#bu-n3", { textContent: "0" }, 0.39);
-      tl.to(["#bu-kicker", "#bu-row"], { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 2.15);
+        tl.fromTo(c, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, [0.6, 1.6, 3.6][i]));
+      count("bu-n1", 609, 0.6);
+      count("bu-n2", 30102, 1.6);
+      tl.set("#bu-n3", { textContent: "0" }, 3.6);
+      tl.to(["#bu-kicker", "#bu-row"], { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 6.1);
       window.__timelines["build"] = tl;
     })();
   </script>
