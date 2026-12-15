@@ -1,0 +1,50 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #171717; }
+    #an-stage { position: absolute; left: 280px; top: 80px; width: 1360px; }
+    #an-user { margin-left: auto; width: 760px; padding: 24px 28px; background: #ececee; border-radius: 24px 24px 8px 24px;
+      font-size: 24px; line-height: 34px; color: #2b2b2b; opacity: 0; }
+    #an-reply { margin-top: 32px; display: flex; align-items: baseline; gap: 24px; opacity: 0; }
+    #an-yes { font-size: 96px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; }
+    #an-vs { font-size: 28px; line-height: 38px; color: #525252; }
+    #an-vs b { font-weight: 500; color: #171717; }
+    #an-vs s { color: #737373; }
+    #an-card { margin-top: 32px; background: #fff; border-radius: 20px; padding: 28px 32px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.07), 0 0 0 1px rgba(23,23,23,0.06); opacity: 0; }
+    #an-head { display: flex; justify-content: space-between; align-items: center; }
+    #an-head .h { font-size: 30px; font-weight: 500; }
+    #an-head .m { font-family: "JetBrains Mono", monospace; font-size: 24px; color: #737373; }
+    .an-row { position: relative; margin-top: 20px; padding-left: 40px; font-family: "JetBrains Mono", monospace; font-size: 28px; line-height: 38px; opacity: 0; }
+    .an-row::before { content: ""; position: absolute; left: 6px; top: 12px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #737373; background: #fff; }
+    .an-row.edge::before { background: #d9541e; border-color: #d9541e; }
+    .an-row b { color: #b8430f; font-weight: 500; }
+    .an-row span { color: #737373; }
+  </style>
+  <div id="root" data-composition-id="answer" data-width="1920" data-height="1080">
+    <div id="an-stage">
+      <div id="an-user" data-layout-ignore>After the report by Fortune on October 4, 2023 … and the subsequent report by TechCrunch … is the portrayal of his actions by both news sources consistent?</div>
+      <div id="an-reply"><div id="an-yes">Yes</div><div id="an-vs"><b>Petra · correct</b><br><s>Vector RAG · Insufficient information</s></div></div>
+      <div id="an-card">
+        <div id="an-head"><div class="h">Graph path</div><div class="m">q2547 · MultiHop-RAG test</div></div>
+        <div class="an-row" id="an-r1">Fortune, TechCrunch <span>· named in the question</span></div>
+        <div class="an-row edge" id="an-r2">TechCrunch <b>-[PUBLISHED]-></b> SBF's trial starts soon… <span>· 2023-10-01</span></div>
+        <div class="an-row edge" id="an-r3">Fortune <b>-[PUBLISHED]-></b> Is Sam Bankman-Fried a bad 'man'… <span>· 2023-10-04</span></div>
+        <div class="an-row" id="an-r4">4 passages read <span>· oldest first · 1,024-token cap</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#an-user", { opacity: 0, y: 16, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 0.05);
+      tl.fromTo("#an-reply", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 0.45);
+      // the reply card morphs open below the answer
+      tl.fromTo("#an-card", { opacity: 0, scaleY: 0.6, transformOrigin: "50% 0%", filter: "blur(6px)" },
+        { opacity: 1, scaleY: 1, filter: "blur(0px)", duration: 0.45, ease: "power3.out" }, 0.8);
+      ["#an-r1", "#an-r2", "#an-r3", "#an-r4"].forEach((r, i) =>
+        tl.fromTo(r, { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, 1.05 + i * 0.22));
+      tl.to("#an-stage", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 3.35);
+      window.__timelines["answer"] = tl;
+    })();
+  </script>
+</template>

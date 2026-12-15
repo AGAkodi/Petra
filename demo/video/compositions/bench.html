@@ -1,0 +1,63 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #171717; }
+    #be-stage { position: absolute; left: 240px; top: 168px; width: 1440px; display: grid; grid-template-columns: 440px 1fr; gap: 80px; }
+    #be-kicker { font-family: "JetBrains Mono", monospace; font-size: 28px; color: #737373; opacity: 0; }
+    .be-fig { margin-top: 40px; opacity: 0; }
+    .be-fig .n { font-size: 128px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .be-fig .n small { font-size: 48px; color: #737373; letter-spacing: 0; }
+    .be-fig .l { margin-top: 12px; font-size: 30px; color: #525252; }
+    #be-f2 .n { color: #b8430f; }
+    #be-chart { padding-top: 64px; }
+    .be-row { display: grid; grid-template-columns: 200px 1fr; align-items: center; margin-bottom: 36px; }
+    .be-row .t { font-size: 30px; }
+    .be-bars { display: grid; gap: 8px; }
+    .be-bar { position: relative; height: 30px; }
+    .be-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; transform-origin: 0 50%; }
+    .be-bar .v { position: absolute; top: 0; font-family: "JetBrains Mono", monospace; font-size: 28px; line-height: 30px; color: #666666; opacity: 0; }
+    .be-bar.p .v { color: #b8430f; }
+    #be-legend { display: flex; gap: 32px; font-size: 28px; color: #525252; margin-bottom: 40px; opacity: 0; }
+    #be-legend i { display: inline-block; width: 16px; height: 16px; border-radius: 3px; margin-right: 10px; vertical-align: -1px; }
+  </style>
+  <div id="root" data-composition-id="bench" data-width="1920" data-height="1080">
+    <div id="be-stage">
+      <div>
+        <div id="be-kicker">MultiHop-RAG · 49 test questions · strict match</div>
+        <div class="be-fig" id="be-f1"><div class="n" id="be-n1">17<small>/49</small></div><div class="l">Vector RAG</div></div>
+        <div class="be-fig" id="be-f2"><div class="n" id="be-n2">24<small>/49</small></div><div class="l">Petra, graph routing</div></div>
+      </div>
+      <div id="be-chart">
+        <div id="be-legend"><span><i style="background:#c9c9cc"></i>Vector RAG</span><span><i style="background:#d9541e"></i>Petra</span></div>
+        <div class="be-row"><div class="t">Comparison</div><div class="be-bars">
+          <div class="be-bar"><div class="be-fill" id="be-b1" style="width:42px;background:#c9c9cc"></div><div class="v" id="be-v1" style="left:58px">1/14</div></div>
+          <div class="be-bar p"><div class="be-fill" id="be-p1" style="width:171px;background:#d9541e"></div><div class="v" id="be-w1" style="left:187px">4/14</div></div></div></div>
+        <div class="be-row"><div class="t">Inference</div><div class="be-bars">
+          <div class="be-bar"><div class="be-fill" id="be-b2" style="width:320px;background:#c9c9cc"></div><div class="v" id="be-v2" style="left:336px">8/15</div></div>
+          <div class="be-bar p"><div class="be-fill" id="be-p2" style="width:360px;background:#d9541e"></div><div class="v" id="be-w2" style="left:376px">9/15</div></div></div></div>
+        <div class="be-row"><div class="t">Temporal</div><div class="be-bars">
+          <div class="be-bar"><div class="be-fill" id="be-b3" style="width:46px;background:#c9c9cc"></div><div class="v" id="be-v3" style="left:62px">1/13</div></div>
+          <div class="be-bar p"><div class="be-fill" id="be-p3" style="width:184px;background:#d9541e"></div><div class="v" id="be-w3" style="left:200px">4/13</div></div></div></div>
+        <div class="be-row"><div class="t">Null</div><div class="be-bars">
+          <div class="be-bar"><div class="be-fill" id="be-b4" style="width:600px;background:#c9c9cc"></div><div class="v" id="be-v4" style="left:616px">7/7</div></div>
+          <div class="be-bar p"><div class="be-fill" id="be-p4" style="width:600px;background:#d9541e"></div><div class="v" id="be-w4" style="left:616px">7/7</div></div></div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#be-kicker", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 0.05);
+      tl.fromTo("#be-legend", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 0.1);
+      tl.fromTo("#be-f1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 0.2);
+      tl.fromTo("#be-f2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 1.4);
+      [1, 2, 3, 4].forEach((k, i) => {
+        tl.fromTo("#be-b" + k, { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "expo.out" }, 0.3 + i * 0.08);
+        tl.fromTo("#be-v" + k, { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.6 + i * 0.08);
+        tl.fromTo("#be-p" + k, { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "expo.out" }, 1.4 + i * 0.08);
+        tl.fromTo("#be-w" + k, { opacity: 0 }, { opacity: 1, duration: 0.2 }, 1.75 + i * 0.08);
+      });
+      tl.to("#be-stage", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 3.15);
+      window.__timelines["bench"] = tl;
+    })();
+  </script>
+</template>

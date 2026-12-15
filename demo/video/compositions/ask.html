@@ -1,0 +1,95 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #171717; }
+    #ask-stage { position: absolute; inset: 0; }
+    #ask-box { position: absolute; left: 340px; top: 404px; width: 1240px; height: 272px; background: #fff; border-radius: 28px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.08), 0 0 0 1px rgba(23,23,23,0.06); padding: 32px 40px 0 104px; }
+    #ask-plus { position: absolute; left: 32px; top: 30px; width: 48px; height: 48px; border-radius: 50%; background: #f4f4f5;
+      display: grid; place-items: center; }
+    #ask-text { font-size: 30px; line-height: 44px; font-weight: 400; letter-spacing: -0.005em; }
+    #ask-caret { display: inline-block; width: 2px; height: 34px; background: #171717; vertical-align: -6px; margin-left: 2px; }
+    #ask-send { position: absolute; right: 24px; bottom: 24px; width: 56px; height: 56px; border-radius: 50%; background: #171717;
+      display: grid; place-items: center; }
+    .ask-card { position: absolute; width: 320px; padding: 20px; background: #fff; border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06), 0 0 0 1px rgba(23,23,23,0.08); opacity: 0; }
+    .ask-card .p { font-size: 18px; font-weight: 500; }
+    .ask-card .d { margin-top: 4px; font-family: "JetBrains Mono", monospace; font-size: 15px; color: #737373; }
+    .ask-card .t { margin-top: 12px; font-size: 19px; line-height: 26px; }
+    .ask-card.key { box-shadow: 0 8px 24px rgba(0,0,0,0.06), 0 0 0 2px #d9541e; }
+    #ask-status { position: absolute; left: 0; right: 0; top: 500px; text-align: center; opacity: 0; }
+    #ask-status .pill { display: inline-flex; align-items: center; gap: 16px; padding: 18px 32px; background: #fff; border-radius: 40px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.08), 0 0 0 1px rgba(23,23,23,0.06); font-size: 34px; font-weight: 500; }
+    #ask-status img { height: 44px; }
+    .ask-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #d9541e; opacity: 0.25; margin-left: 4px; }
+    .ask-edge { position: absolute; font-family: "JetBrains Mono", monospace; font-size: 28px; color: #171717; opacity: 0;
+      background: #f4f4f5; padding: 10px 16px; border-radius: 8px; white-space: nowrap; }
+    .ask-edge b { color: #b8430f; font-weight: 500; }
+    .ask-edge span { color: #666666; }
+  </style>
+  <div id="root" data-composition-id="ask" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div id="ask-stage">
+      <div class="ask-card" data-layout-ignore id="ask-c1" style="left:96px;top:96px"><div class="p">The Verge</div><div class="d">2023-09-28</div><div class="t">The FTX trial is bigger than Sam Bankman-Fried</div></div>
+      <div class="ask-card key" data-layout-ignore id="ask-c2" style="left:520px;top:80px"><div class="p">TechCrunch</div><div class="d">2023-10-01</div><div class="t">SBF's trial starts soon, but how did he — and FTX — get here?</div></div>
+      <div class="ask-card" data-layout-ignore id="ask-c3" style="left:1480px;top:112px"><div class="p">CNBC</div><div class="d">2023-10-02</div><div class="t">The inside story of Dave Clark's tumultuous last days at Flexport</div></div>
+      <div class="ask-card key" data-layout-ignore id="ask-c4" style="left:1080px;top:72px"><div class="p">Fortune</div><div class="d">2023-10-04</div><div class="t">Is Sam Bankman-Fried a bad 'man' or a good 'boy'?</div></div>
+      <div class="ask-card" data-layout-ignore id="ask-c5" style="left:128px;top:736px"><div class="p">The Verge</div><div class="d">2023-10-28</div><div class="t">The jury finally hears from Sam Bankman-Fried</div></div>
+      <div class="ask-card" data-layout-ignore id="ask-c6" style="left:620px;top:752px"><div class="p">TechCrunch</div><div class="d">2023-12-15</div><div class="t">News publisher files class action antitrust suit against Google</div></div>
+      <div class="ask-card" data-layout-ignore id="ask-c7" style="left:1120px;top:744px"><div class="p">Polygon</div><div class="d">2023-11-09</div><div class="t">The Steam Deck OLED improves much more than its screen</div></div>
+      <div class="ask-card" data-layout-ignore id="ask-c8" style="left:1520px;top:712px"><div class="p">Sporting News</div><div class="d">2023-10-13</div><div class="t">Best Golf Betting Sites and Apps</div></div>
+
+      <div id="ask-box">
+        <div id="ask-plus"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 3v16M3 11h16" stroke="#171717" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <div id="ask-text"><span id="ask-typed"></span><span id="ask-caret"></span></div>
+        <div id="ask-send"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+
+      <div id="ask-status"><div class="pill"><img src="assets/petra-mark.png" alt="">Walking the graph<span><i class="ask-dot" id="ask-d1"></i><i class="ask-dot" id="ask-d2"></i><i class="ask-dot" id="ask-d3"></i></span></div></div>
+      <div class="ask-edge" id="ask-e1" style="left:430px;top:664px">TechCrunch <b>-[PUBLISHED]-></b> SBF's trial starts soon… <span>2023-10-01</span></div>
+      <div class="ask-edge" id="ask-e2" style="left:430px;top:744px">Fortune <b>-[PUBLISHED]-></b> Is Sam Bankman-Fried… <span>2023-10-04</span></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const Q = "After the report by Fortune on October 4, 2023, regarding Sam Bankman-Fried's alleged use of Caroline Ellison as a front at Alameda Research, and the subsequent report by TechCrunch involving his alleged motives for committing fraud, is the portrayal of his actions by both news sources consistent?";
+      const typed = document.getElementById("ask-typed");
+      const st = { n: 0 };
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#ask-box", { opacity: 1 }, { opacity: 1, duration: 0.01 }, 0);
+      tl.fromTo(st, { n: 0 }, { n: Q.length, duration: 2.5, ease: "none",
+        onUpdate: () => { typed.textContent = Q.slice(0, Math.round(st.n)); } }, 0.3);
+
+      // reference tiles drift in around the prompt
+      const cards = ["#ask-c1", "#ask-c2", "#ask-c3", "#ask-c4", "#ask-c5", "#ask-c6", "#ask-c7", "#ask-c8"];
+      cards.forEach((c, i) => {
+        const dy = i < 4 ? -40 : 40;
+        tl.fromTo(c, { opacity: 0, y: dy, scale: 0.94, filter: "blur(10px)" },
+          { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, 3.0 + i * 0.07);
+      });
+      // slow world drift while tiles are present (camera, not the titles)
+      tl.fromTo(cards.join(","), { x: 0 }, { x: (i) => (i % 2 ? -14 : 14), duration: 2.2, ease: "none" }, 3.0);
+
+      // press send
+      tl.fromTo("#ask-send", { scale: 1 }, { scale: 0.9, duration: 0.08, ease: "power2.in" }, 4.9);
+      tl.to("#ask-send", { scale: 1, duration: 0.18, ease: "power3.out" }, 4.98);
+
+      // the prompt collapses into the status pill; unrelated tiles leave, the two named publishers stay
+      tl.to("#ask-box", { opacity: 0, scale: 0.6, filter: "blur(10px)", duration: 0.32, ease: "power3.in" }, 5.05);
+      tl.to(["#ask-c1", "#ask-c3", "#ask-c5", "#ask-c6", "#ask-c7", "#ask-c8"], { opacity: 0, filter: "blur(12px)", duration: 0.3, ease: "power3.in", stagger: 0.03 }, 5.1);
+      tl.fromTo("#ask-status", { opacity: 0, scale: 0.85, filter: "blur(8px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 5.3);
+      tl.to("#ask-c2", { x: -150, y: 120, duration: 0.7, ease: "power2.inOut" }, 5.3);
+      tl.to("#ask-c4", { x: 150, y: 120, duration: 0.7, ease: "power2.inOut" }, 5.3);
+
+      // stepping dots, driven by timeline time
+      [0, 1, 2, 3].forEach(k => ["#ask-d1", "#ask-d2", "#ask-d3"].forEach((d, j) =>
+        tl.fromTo(d, { opacity: 0.25 }, { opacity: 1, duration: 0.12, ease: "none", yoyo: true, repeat: 1 }, 5.7 + k * 0.6 + j * 0.15)));
+
+      tl.fromTo("#ask-e1", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 6.4);
+      tl.fromTo("#ask-e2", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 6.65);
+
+      // leave clean
+      tl.to("#ask-stage", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 7.95);
+      window.__timelines["ask"] = tl;
+    })();
+  </script>
+</template>

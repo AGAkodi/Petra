@@ -1,0 +1,30 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #171717; }
+    #cl-line { position: absolute; left: 0; right: 0; top: 400px; display: flex; justify-content: center; align-items: center; gap: 28px;
+      font-size: 104px; line-height: 1; font-weight: 500; letter-spacing: -0.035em; }
+    #cl-line .w { opacity: 0; }
+    #cl-icon { width: 96px; height: 96px; border-radius: 50%; background: #171717; display: grid; place-items: center; opacity: 0; }
+    #cl-icon img { height: 64px; filter: invert(1); }
+    #cl-sub { position: absolute; left: 0; right: 0; top: 576px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 30px; color: #b8430f; opacity: 0; }
+    #cl-fair { position: absolute; left: 0; right: 0; top: 648px; text-align: center; font-size: 30px; color: #525252; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="claim" data-width="1920" data-height="1080">
+    <div id="cl-line"><span class="w" id="cl-w1">Beats</span><div id="cl-icon"><img src="assets/petra-mark.png" alt=""></div><span class="w" id="cl-w2">vector</span><span class="w" id="cl-w3">RAG</span></div>
+    <div id="cl-sub">7 fixed · 0 lost · McNemar p = 0.016</div>
+    <div id="cl-fair">Same 609 articles · same model · same prompt · same 1,024 tokens</div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#cl-w1", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out" }, 0.1);
+      tl.fromTo("#cl-icon", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.4)" }, 0.24);
+      tl.fromTo("#cl-w2", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out" }, 0.42);
+      tl.fromTo("#cl-w3", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out" }, 0.49);
+      tl.fromTo("#cl-sub", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 0.8);
+      tl.fromTo("#cl-fair", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 1.0);
+      tl.to(["#cl-line", "#cl-sub", "#cl-fair"], { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 3.35);
+      window.__timelines["claim"] = tl;
+    })();
+  </script>
+</template>

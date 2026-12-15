@@ -1,0 +1,37 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #171717; }
+    #bu-kicker { position: absolute; left: 0; right: 0; top: 340px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 28px; color: #666666; opacity: 0; }
+    #bu-row { position: absolute; left: 240px; right: 240px; top: 420px; display: grid; grid-template-columns: repeat(3, 1fr); }
+    .bu-c { padding: 0 48px; opacity: 0; }
+    .bu-c + .bu-c { border-left: 1px solid rgba(23,23,23,0.12); }
+    .bu-c .n { font-size: 112px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .bu-c .l { margin-top: 16px; font-size: 28px; color: #525252; }
+  </style>
+  <div id="root" data-composition-id="build" data-width="1920" data-height="1080">
+    <div id="bu-kicker">SelfGraph → HydraDB · the graph behind every answer</div>
+    <div id="bu-row">
+      <div class="bu-c" id="bu-c1"><div class="n" id="bu-n1">0</div><div class="l">articles ingested</div></div>
+      <div class="bu-c" id="bu-c2"><div class="n" id="bu-n2">0</div><div class="l">entities extracted</div></div>
+      <div class="bu-c" id="bu-c3"><div class="n" id="bu-n3">0</div><div class="l">LLM calls to build it</div></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const fmt = v => Math.round(v).toLocaleString("en-US");
+      const count = (id, to, at) => {
+        const s = { v: 0 }, el = document.getElementById(id);
+        tl.fromTo(s, { v: 0 }, { v: to, duration: 0.9, ease: "expo.out", onUpdate: () => { el.textContent = fmt(s.v); } }, at);
+      };
+      tl.fromTo("#bu-kicker", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0.05);
+      ["#bu-c1", "#bu-c2", "#bu-c3"].forEach((c, i) =>
+        tl.fromTo(c, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 0.15 + i * 0.12));
+      count("bu-n1", 609, 0.15);
+      count("bu-n2", 30102, 0.27);
+      tl.set("#bu-n3", { textContent: "0" }, 0.39);
+      tl.to(["#bu-kicker", "#bu-row"], { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 2.15);
+      window.__timelines["build"] = tl;
+    })();
+  </script>
+</template>
