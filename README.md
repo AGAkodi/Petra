@@ -130,7 +130,7 @@ make test
 | `petra/baseline/` | vector RAG baseline: chunking, index, answer |
 | `petra/graph/` | SelfGraph store, ingest, Petra's graph-guided answer, schema inspection |
 | `petra/eval/` | resumable eval harness, scorer, report |
-| `petra/app/build_site.py`, `site/` | the case board page |
+| `petra/app/build_site.py`, `site/` | the case board page; Vercel redeploys `site/` on every push to `main` |
 | `data/splits/` | frozen dev and test question ids |
 | `results/` | saved answers, results table, ingest log and summary |
 | `docs/` | graph schema, confirmed API notes, demo script |
