@@ -110,18 +110,21 @@ make hydradb-up            # HydraDB 0.5.0 in Docker, waits for READY
 make data splits index     # MultiHop-RAG, frozen splits, baseline embeddings
 make ingest                # SelfGraph ingest of the 609 articles (resumable, slow)
 cp .env.example .env       # then set LLM_MODEL=groq/openai/gpt-oss-120b, GROQ_API_KEY, LLM_RPM, LLM_TPM
-make eval SYSTEM=baseline IDS=results/scored_ids.json   # the exact 49 questions
-make eval SYSTEM=hybrid   IDS=results/scored_ids.json
-make report                # results/results.md from saved answers, no LLM calls
+make eval                  # reruns the 49 scored questions on both systems -> results/rerun_test.md
+make report                # results/results.md from the committed answers, no LLM calls
 make demo                  # case board at http://127.0.0.1:8000
 make test
 ```
 
-- **Cost of a rerun.** LLM calls are cached on disk (`cache/llm/`), so a rerun on the same machine costs
-  nothing. A rerun of the 49 questions from the cache gave the same passages and the same answers for all
-  49, for both systems.
+- **What `make eval` does.** It answers the 49 scored questions (`results/scored_ids.json`) with the
+  baseline and Petra into `results/answers/rerun_test/`, never reusing the committed answers, and writes
+  `results/rerun_test.md` in the same format as `results/results.md`, so the two can be compared.
+- **Time and keys.** 98 LLM calls, about 30 minutes on Groq's free tier. The only key is `GROQ_API_KEY`;
+  HydraDB and the embeddings run locally. The one-time `make ingest` is the slow part (see Limits).
+- **Cost of a rerun.** LLM calls are cached on disk (`cache/llm/`), so a second rerun on the same machine
+  costs nothing. A rerun from the cache gave the same passages and the same answers for all 49, for both systems.
 - **Running more questions.** `make eval N=300` runs the whole test split and needs more provider quota
-  (about 900 requests for three systems).
+  (about 600 requests for both systems).
 
 ## Repository
 

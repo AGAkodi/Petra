@@ -32,6 +32,9 @@ Thumbs.db
 demo/video/.hyperframes/
 demo/video/node_modules/
 results/*.log
+# make eval reruns (the scored run is results/answers/test_*)
+results/answers/rerun_*/
+results/rerun_*.md
 demo/video/.thumbnails/
 demo/video/.waveform-cache/
 demo/video/AGENTS.md

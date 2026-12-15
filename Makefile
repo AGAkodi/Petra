@@ -22,11 +22,15 @@ HYDRADB_NAME  := hydradb
 HYDRADB_DIR   := .hydradb
 
 # ---- eval knobs -----------------------------------------------------------
-N ?= 300
-SYSTEM ?= all
+# Default `make eval`: rerun exactly the 49 scored test questions on both systems.
+# N=20 / N=300 / N=all runs that many split questions instead; SYSTEM=hybrid runs one system.
+N ?=
+SYSTEM ?= baseline hybrid
 SPLIT ?= test
-IDS ?=
-EVAL_ARGS := --system $(SYSTEM) --split $(SPLIT) --n $(N) $(if $(IDS),--ids $(IDS))
+IDS ?= $(if $(N),,$(if $(filter test,$(SPLIT)),results/scored_ids.json))
+# A rerun writes its own answers, so it never resumes from the committed scored answers.
+RUN_ID ?= rerun_$(SPLIT)
+EVAL_ARGS := --split $(SPLIT) --run-id $(RUN_ID) $(if $(N),--n $(N)) $(if $(IDS),--ids $(IDS))
 
 .PHONY: help setup hydradb-up hydradb-down hydradb-reset hydradb-logs smoke \
         data splits index ingest eval report site demo test
@@ -104,11 +108,12 @@ ingest: .stamps/ingest-default ## SelfGraph ingest of all 609 articles into Hydr
 	set -o pipefail; $(PY) -m petra.graph.ingest --namespace default --log results/ingest.jsonl --stamp $@ 2>&1 | tee -a results/ingest.log
 
 # Graph systems need the ingested graph; the baseline only needs the index.
-EVAL_DEPS := index $(if $(filter baseline,$(SYSTEM)),,.stamps/ingest-default)
+EVAL_DEPS := index $(if $(filter-out baseline,$(SYSTEM)),.stamps/ingest-default)
 
-eval: $(EVAL_DEPS) ## Run systems and score. N= (300|all|20), SYSTEM= (all|baseline|graph_only|hybrid), SPLIT= (test|dev), IDS=file
-	$(PY) -m petra.eval.run $(EVAL_ARGS)
-	-$(PY) -m petra.eval.report --split $(SPLIT) > /dev/null && echo "wrote results/results.md"
+eval: $(EVAL_DEPS) ## Rerun the 49 scored questions on both systems -> results/rerun_test.md. Vars: N=, SYSTEM=, SPLIT=, IDS=, RUN_ID=
+	@for s in $(SYSTEM); do $(PY) -m petra.eval.run --system $$s $(EVAL_ARGS) || exit 1; done
+	$(PY) -m petra.eval.report --split $(SPLIT) --run-id $(RUN_ID) --out results/$(RUN_ID).md > /dev/null
+	@echo "wrote results/$(RUN_ID).md (compare with results/results.md)"
 
 report: ## Regenerate results/results.md from saved answers, no LLM calls
 	$(PY) -m petra.eval.report --split $(SPLIT)

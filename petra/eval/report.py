@@ -139,10 +139,11 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-id", default=None)
     ap.add_argument("--split", default="test", choices=["dev", "test"])
+    ap.add_argument("--out", default=str(config.RESULTS_DIR / "results.md"), help="where to write the table")
     args = ap.parse_args()
     rid = args.run_id or default_run_id(args.split)
     text = build(rid)
-    (config.RESULTS_DIR / "results.md").write_text(text, encoding="utf-8")
+    Path(args.out).write_text(text, encoding="utf-8")
     print(text)
 
 

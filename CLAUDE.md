@@ -72,7 +72,7 @@ Confirmed on Dec 13, 2026 (still verify on first use): `HydraDBStore(uri, auth=(
 | `make data` / `make splits` | download the dataset / build seeded dev and test splits |
 | `make index` | build the baseline embedding index |
 | `make ingest` | SelfGraph ingest of all 609 articles into HydraDB (resumable) |
-| `make eval` | build what's missing, run all systems on the test split, score, write `results/results.md`. Vars: `N=300` (default), `N=all`, `N=20`; `SYSTEM=baseline|graph_only|hybrid`; `SPLIT=dev|test` |
+| `make eval` | build what's missing, rerun the 49 scored test questions (`results/scored_ids.json`) on baseline and hybrid into `results/answers/rerun_test/`, write `results/rerun_test.md`. Vars: `N=20|300|all` (split questions instead), `SYSTEM=baseline|graph_only|hybrid|"baseline hybrid"`, `SPLIT=dev|test`, `RUN_ID=` |
 | `make report` | regenerate `results/results.md` from saved answers, no LLM calls |
 | `make demo` | start the FTX case board locally |
 | `make test` | pytest |
