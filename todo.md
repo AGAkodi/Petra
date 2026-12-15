@@ -67,9 +67,9 @@ Legend: (M) = Monarch does it. Everything else Claude Code can do in the repo.
 
 ## Phase 4: Full graph ingest (start Mon 2:30 AM, runs in background)
 
-- [ ] `petra/graph/ingest.py`: per article, `insert.text(body, source_id=url, event_time=published_at, metadata=...)` and `insert.facts` for Article and Publisher entities and the published relation with `event_time`. Resumable (identical re-inserts are no-ops). Done when: re-running on the 20 test articles changes nothing.
-- [ ] `make ingest`: runs over all 609 articles, logs progress and per-article time to `results/ingest.log`, writes a stamp file when complete. Done when: started in the background and logging.
-- [ ] Ingest summary script: entity, relation, passage counts and total build time to `results/ingest_summary.json`. Done when: written after ingest completes.
+- [x] `petra/graph/ingest.py`: per article, `insert.text(body, source_id=url, event_time=published_at, metadata=...)` and `insert.facts` for Article and Publisher entities and the published relation with `event_time`. Resumable (identical re-inserts are no-ops). Done when: re-running on the 20 test articles changes nothing.
+- [x] `make ingest`: runs over all 609 articles, logs progress and per-article time to `results/ingest.log`, writes a stamp file when complete. Done when: started in the background and logging.
+- [x] Ingest summary script: entity, relation, passage counts and total build time to `results/ingest_summary.json`. Done when: written after ingest completes.
 
 **Gate 4 (check after sleep, Mon 9:00 AM):** all 609 articles in, summary written. If ingest died, resume it first thing.
 

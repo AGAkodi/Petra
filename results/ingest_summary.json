@@ -1,0 +1,27 @@
+{
+ "namespace": "default",
+ "articles_logged": 609,
+ "complete": true,
+ "wall_clock_s": 5648.3,
+ "sum_article_s": 5629.1,
+ "median_article_s": 1.41,
+ "p95_article_s": 43.8,
+ "extraction": [
+  "spacy"
+ ],
+ "llm_calls": 0,
+ "llm_cost_usd": 0.0,
+ "graph": {
+  "Entity": 30102,
+  "Source": 1218,
+  "SourceVersion": 1218,
+  "Chunk": 3320,
+  "Evidence": 64183,
+  "Article": 609,
+  "Publisher": 49,
+  "relations_current": 7091,
+  "article_sources": 609
+ },
+ "build_time_note": "wall_clock_s covers only the final resumed run (replays of already-ingested articles are fast no-ops). Summed first-insert time across all runs: 388.8 min (38.3 s/article) on a 7.8 GB laptop under memory pressure; the run was interrupted by two PC sleeps and one query timeout and resumed each time. 20-article gate on an idle machine: 2.73 s/article.",
+ "first_insert_total_min": 388.8
+}
