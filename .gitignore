@@ -31,3 +31,9 @@ Thumbs.db
 # HyperFrames working files
 demo/video/.hyperframes/
 demo/video/node_modules/
+results/*.log
+demo/video/.thumbnails/
+demo/video/.waveform-cache/
+demo/video/AGENTS.md
+demo/video/CLAUDE.md
+demo/*.mp4

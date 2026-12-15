@@ -65,3 +65,15 @@ Read from github.com/hydra-db/hydradb (HEAD Dec 11 2026) and github.com/hydra-db
 - Official metric = MultiHop-RAG `qa_evaluate.py`: lowercased whitespace-token intersection between prediction and gold. Lenient. Strict = exact match after lowercasing, removing punctuation and a/an/the.
 - litellm price table (read Dec 14, 2026, litellm 1.113.4; to be checked against provider pages in Phase 6): Groq gpt-oss-120b $0.15/M in, $0.60/M out; Cerebras gpt-oss-120b $0.35/M in, $0.75/M out.
 - Dec 14 12:18: during the full ingest (with the bge index build sharing the CPU), one article's SelfGraph read hit HydraDB's default 30 s query limit (`cypher_metadata_hydration exceeded query timeout`) three times. Fix: `GRAPH_MAX_QUERY_RUNTIME_MS=120000` (env var read in HydraDB `src/bin/graph_node/config.rs`, default 30,000; HydraDB's histogram docs call 120 s a common raised value). Container recreated after a clean `docker stop -t 60`; the 100 ingested articles survived. Ingest resumed (re-inserts are no-ops).
+
+## Audit (Dec 15)
+
+- Strict scorer missed typographic dashes: the model writes `Bankman‑Fried` (U+2011), the gold `Bankman-Fried`.
+  `normalize` now applies NFKC and drops Unicode dashes and curly quotes with the ASCII punctuation. Applied to
+  both systems by recomputing scores in `petra/eval/report.py`: +4 strict for each (21/49 vs 28/49); the 7/0
+  discordant pairs and p = 0.016 are unchanged. Not a change to either system.
+- The 49 scored test ids are not `load_split("test", 49)`: they are the stratified `--n 40` pick plus the next 9
+  ids in id order (where the `--n 300` run stopped). Listed in `results/scored_ids.json`; `--ids` reruns them.
+- Rerun of both systems on those ids from the LLM cache and the live graph: same passages and answers for 49/49.
+- Baseline `abstained` was always false; both systems now share `prompt.is_abstention`. The report counts
+  abstentions from the text, so saved rows are reported correctly.

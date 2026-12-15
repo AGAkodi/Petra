@@ -79,13 +79,13 @@ Sleep Mon 3:00 AM to 9:00 AM.
 
 ## Phase 5: Graph query and answer (Mon 9:00 AM to 1:00 PM)
 
-- [ ] Publisher list and aliases built from the corpus. Done when: every corpus publisher is matched by its own name in a unit test.
+- [x] Publisher list and aliases built from the corpus. Done when: every corpus publisher is matched by its own name in a unit test.
 - [ ] `petra/graph/parse.py`: finds publishers, time words, explicit dates and entity names in a question. Never reads `question_type`. Done when: unit tests on 15 dev questions pass.
 - [ ] `petra/graph/retrieve.py`: Cypher on HydraDB for a publisher's articles (with optional date window), SelfGraph `retrieve(..., budget_tokens, as_of)` for entity walks, bge-small ranking of candidate passages, small vector top-k merge. Done when: returns passages with publisher, date and source URL for 10 dev questions.
 - [ ] Context builder: same ~1,000-token cap as baseline, `[publisher | date | title]` prefix, sorted by date for time questions. Done when: test asserts the cap.
 - [ ] Abstention: `check_answerable` plus rules (named publisher with no article, no passage above a threshold tuned on dev only). Done when: null dev questions abstain and non-null ones mostly don't.
 - [ ] `graph.answer(q, as_of=None)`: returns `Answer` with `path` (publisher → article → date → passage id) and `sources`. Done when: every answer in a 10-question run has a non-empty path or is an abstention.
-- [ ] Ablation switches: `graph_only` (no vector merge) and `hybrid`. Done when: both selectable via `SYSTEM=`.
+- [x] Ablation switches: `graph_only` (no vector merge) and `hybrid`. Done when: both selectable via `SYSTEM=`.
 - [ ] One full dev round on Groq: 60 questions × baseline and hybrid. Done when: per-type dev table printed.
 
 **Gate 5 (Mon 1:00 PM):** hybrid's dev temporal score is clearly above baseline and inference isn't more than a few points below. If not: cut to the temporal and null paths only (route other questions to the baseline context) and move on. Do not tune on the test split.
@@ -122,9 +122,9 @@ Sleep Mon 3:00 AM to 9:00 AM.
 
 - [ ] README: one-line pitch that names the shared skill (dated, attributed claims across sources), results table with margins, ablation, how HydraDB and SelfGraph are used, how to rerun, honest limits (no official split, 300-question sample, spaCy extraction quality, model used), go-to-market and price, ethics line. Done when: a stranger could rerun from it.
 - [ ] `docs/architecture.md` with the diagram from `brief.md`. Done when: linked from README.
-- [ ] Licence file is Apache-2.0. Done when: present at repo root.
+- [x] Licence file is Apache-2.0. Done when: present at repo root.
 - [ ] Fresh-clone test in a new directory: `make setup && make hydradb-up && make eval N=20`. Done when: completes without manual steps.
-- [ ] Secret check: `git log -p | grep -iE "gsk_|csk-|api_key"` finds nothing. Done when: clean.
+- [x] Secret check: `git log -p | grep -iE "gsk_|csk-|api_key"` finds nothing. Done when: clean.
 
 **Gate 8:** a clean clone runs end to end and the README numbers match `results/results.md`.
 

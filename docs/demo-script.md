@@ -8,7 +8,7 @@ Screen: https://agakodi.github.io/Petra/ in a browser, full width. Spoken text i
 
 > This is Petra, a case board for investigators, built on HydraDB with SelfGraph.
 > The question we set out to prove: can a graph of who published what, and when, beat vector RAG on multi-hop news questions?
-> On MultiHop-RAG, it does: 49 percent against 34.7, on 49 held-out test questions.
+> On MultiHop-RAG, it does: 57 percent against 43, on 49 held-out test questions.
 
 **0:15 to 0:40 · How it works** (scroll to How it works)
 
@@ -46,7 +46,7 @@ Screen: https://agakodi.github.io/Petra/ in a browser, full width. Spoken text i
 
 | Claim | Source |
 |---|---|
-| 24/49 (49%) vs 17/49 (34.7%) strict, 7 fixed 0 lost, p = 0.016 | `results/results.md` |
+| 28/49 (57.1%) vs 21/49 (42.9%) strict, 7 fixed 0 lost, p = 0.016 | `results/results.md` |
 | 609 articles, 30,102 entities, 49 publishers, 64,183 evidence links, 0 LLM calls | `results/ingest_summary.json` |
 | Same model, prompt, 4 passages, 1,024-token cap | `petra/prompt.py`, `petra/baseline/answer.py`, `petra/graph/answer.py` |
 | Seeded split committed before runs | `data/splits/test.json`, commit 5e1a1ad |
