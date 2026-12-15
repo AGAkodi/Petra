@@ -135,7 +135,6 @@ make test
 | `results/` | saved answers, results table, ingest log and summary |
 | `docs/` | graph schema, confirmed API notes, demo script |
 | `demo/video/` | source of the demo film (HyperFrames; `npx hyperframes render` in that folder) |
-| `brief.md`, `todo.md` | the original plan and its checklist |
 
 ## Who it is for
 

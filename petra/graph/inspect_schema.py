@@ -25,7 +25,7 @@ def try_q(q: str, **p):
 
 
 def main(ns: str) -> None:
-    print("## labels(n)/keys(n) probe (todo.md's suggested query)")
+    print("## labels(n)/keys(n) probe")
     print(try_q("MATCH (n) RETURN labels(n), keys(n) LIMIT 3"))
 
     print("\n## count per kind label (ns =", ns, ")")

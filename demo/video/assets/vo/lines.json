@@ -2,7 +2,7 @@
  {"id": "vo1", "scene": "ask", "text": "This is Petra, a case board for investigators, built on Hydra D B and Self Graph. Here's a real question from the Multi-hop RAG benchmark."},
  {"id": "vo2", "scene": "ask", "text": "Petra finds the publishers named in the question, then follows their published edges through the graph, to the right articles, in date order."},
  {"id": "vo3", "scene": "answer", "text": "The answer is yes, and it's correct. Vector RAG said it didn't have enough information. Every answer shows its path, and its sources."},
- {"id": "vo4", "scene": "bench", "text": "On forty nine held-out test questions, vector RAG got seventeen right. Petra got twenty four."},
+ {"id": "vo4", "scene": "bench", "text": "On forty nine held-out test questions, vector RAG got twenty one right. Petra got twenty eight."},
  {"id": "vo5", "scene": "claim", "text": "Seven answers fixed, none broken. Same articles, same model, same prompt, same token budget."},
  {"id": "vo6", "scene": "build", "text": "Self Graph built the graph from six hundred and nine articles, with zero L L M calls."},
  {"id": "vo7", "scene": "endcard", "text": "Petra. Follow the byline."}

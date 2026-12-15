@@ -39,7 +39,7 @@ Confirmed on Dec 13, 2026 (still verify on first use): `HydraDBStore(uri, auth=(
 
 ```
 .
-├── CLAUDE.md  brief.md  todo.md  README.md  LICENSE (Apache-2.0)
+├── CLAUDE.md  README.md  LICENSE (Apache-2.0)   (brief.md, todo.md: local only, gitignored)
 ├── Makefile  pyproject.toml  requirements.lock  .env.example  .gitignore
 ├── petra/
 │   ├── config.py          # settings from env, constants (null answer string, seeds, caps)
