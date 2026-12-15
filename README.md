@@ -1,7 +1,7 @@
 # Petra
 
 A case board for investigators, built on **HydraDB** (graph database) with **SelfGraph** (text to graph).
-Entry for the HydraDB "Prove It" hackathon. Case board: https://agakodi.github.io/Petra/
+Entry for the HydraDB "Prove It" hackathon. Case board: https://petra-hydra.vercel.app (mirror: https://agakodi.github.io/Petra/)
 
 The skill it targets is the one investigators need most: dated, attributed claims across many sources.
 Who published what, and when. The claim under test: answering multi-hop news questions through a graph
