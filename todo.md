@@ -54,7 +54,7 @@ Legend: (M) = Monarch does it. Everything else Claude Code can do in the repo.
 
 - [x] `petra/llm.py`: one function over litellm, model from `LLM_MODEL`, temperature 0, reasoning low (confirm the parameter name per provider), rate limiter from `LLM_RPM` / `LLM_TPM`, retries with exponential backoff on 429 and 5xx, returns text, tokens and latency. Done when: one Groq call returns with token counts.
 - [x] Disk cache keyed by (model, system, prompt hash) under `cache/llm/`, so reruns and restarts don't spend quota. Done when: a second identical call returns instantly from cache.
-- [ ] `petra/prompt.py`: one shared prompt and one-line answer format (yes/no, a name, before/after style, or "Insufficient information."). Done when: both systems import it and nothing else defines a prompt.
+- [x] `petra/prompt.py`: one shared prompt and one-line answer format (yes/no, a name, before/after style, or "Insufficient information."). Done when: both systems import it and nothing else defines a prompt.
 - [x] Baseline chunker: 256-token chunks with a header line `title | publisher | date`. Done when: unit test checks header and size.
 - [x] Baseline index: `BAAI/bge-small-en-v1.5` embeddings of all chunks saved to `cache/index/`. Done when: `make index` builds it and reports time.
 - [x] `baseline.answer(q)`: top 4 chunks, shared prompt, returns the `Answer` object with sources. Done when: answers 10 dev questions end to end on Groq.

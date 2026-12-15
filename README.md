@@ -36,7 +36,7 @@ retrieval +46 ms. Every hybrid answer carries a graph path.
 | Vector baseline: bge-small, 256-token chunks, top 4 | `petra/baseline/` | done |
 | Graph-guided system (hybrid) | `petra/graph/answer.py` | minimal version |
 | Shared prompt, 1,024-token context cap, scorer, resumable eval, report | `petra/prompt.py`, `petra/eval/` | done |
-| Case board UI | `petra/app/` | not built |
+| Case board page: 40 scored answers with graph paths and sources | `site/index.html` (built by `python -m petra.app.build_site`) | done (static, no live question box) |
 
 ### Graph built by SelfGraph in HydraDB
 
@@ -64,15 +64,18 @@ Each answer carries its path (`publisher -[PUBLISHED]-> article -> passage`) and
 
 ## Caveats (honest reporting)
 
-- **Sample size.** The scored comparison is 40 test questions (stratified head of the test split),
-  not 300. Confidence intervals are wide; see the McNemar p-value in `results/results.md`.
+- **Split and sample size.** MultiHop-RAG has no official split. With the organisers' OK we use a seeded,
+  type-stratified split committed before any system ran: 60 dev questions and 300 test questions
+  (`data/splits/`, rebuilt exactly by `make splits`). This differs from the plan first described to the
+  organisers (200 tuning / 2,356 test): time ran out, so the scored comparison is the first 40 questions
+  of the test split (stratified), not 300 or 2,356. Confidence intervals are wide; see the McNemar p-value in `results/results.md`.
 - **SelfGraph `retrieve` was not used for answering.** On the full graph it took ~254 s per question
   on this machine (7.8 GB RAM), so the hybrid system reads the SelfGraph-built graph with direct Cypher
   instead. `as_of` time travel is not wired into answering yet.
 - **Ingest time.** 388.8 min of first-insert time (38 s/article) on a laptop under memory pressure,
   across resumed runs (two PC sleeps, one query timeout). On an idle machine the 20-article gate ran at 2.7 s/article.
 - **One model, one provider.** The planned Cerebras scored run did not happen; all numbers are Groq.
-- No graph-only ablation and no case-board demo were run in time.
+- No graph-only ablation was run. The case board is a static page over saved answers, not a live query box.
 
 ## Reproduce
 
