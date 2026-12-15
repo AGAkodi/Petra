@@ -25,7 +25,7 @@ from petra import config, llm
 from petra.baseline import index
 from petra.embed import embed_query
 from petra.graph.store import cypher
-from petra.prompt import build_context, clean_answer, messages
+from petra.prompt import build_context, clean_answer, is_abstention, messages
 from petra.types import Answer, PathStep, Source
 
 TOP_K = 4
@@ -100,18 +100,21 @@ def _select(question: str, fill: bool):
     by_pub, when, _ = graph_map()
     pubs = publishers_in(question)
     picked: list[tuple[int, str | None]] = []  # (chunk index, publisher reached through the graph)
+    taken: set[int] = set()
     for pub in pubs[:TOP_K]:
         titles = by_pub[pub]
-        cand = [i for i, c in enumerate(chunks) if c.title in titles and i not in {p for p, _ in picked}]
+        cand = [i for i, c in enumerate(chunks) if c.title in titles and i not in taken]
         if cand:
             best = max(cand, key=lambda i: scores[i])
             picked.append((best, pub))
+            taken.add(best)
     if fill:
         for i in np.argsort(-scores):
             if len(picked) >= TOP_K:
                 break
-            if int(i) not in {p for p, _ in picked}:
+            if int(i) not in taken:
                 picked.append((int(i), None))
+                taken.add(int(i))
     picked.sort(key=lambda p: (when.get(chunks[p[0]].title) or chunks[p[0]].date or ""))
     return [(chunks[i], float(scores[i]), pub, when.get(chunks[i].title)) for i, pub in picked], pubs
 
@@ -141,7 +144,7 @@ def _answer(question: str, fill: bool, system: str) -> Answer:
         completion_tokens=r.completion_tokens,
         retrieval_ms=round(retrieval_ms, 1),
         llm_ms=r.llm_ms,
-        abstained=text.rstrip(".").lower() == config.NULL_ANSWER.rstrip(".").lower(),
+        abstained=is_abstention(text),
     )
 
 

@@ -28,6 +28,15 @@ LLM_REASONING = os.getenv("LLM_REASONING", "low")
 LLM_RPM = float(os.getenv("LLM_RPM") or 0) or None
 LLM_TPM = float(os.getenv("LLM_TPM") or 0) or None
 
+# List prices per million tokens (input, output), for the cost column in results.md.
+# Source: litellm's bundled price table (litellm 1.113.4), read Dec 14, 2026; not re-checked on the
+# provider pages. The runs themselves used free tiers and cost $0.
+PRICE_PER_M = {
+    "groq/openai/gpt-oss-120b": (0.15, 0.60),
+    "cerebras/gpt-oss-120b": (0.35, 0.75),
+}
+PRICE_READ = "litellm 1.113.4 price table, read 2026-12-14"
+
 # ---- paths ------------------------------------------------------------------
 DATA_RAW = ROOT / "data" / "raw"
 SPLITS_DIR = ROOT / "data" / "splits"

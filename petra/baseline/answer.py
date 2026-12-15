@@ -6,7 +6,7 @@ import time
 from petra import llm
 from petra.baseline import index
 from petra.embed import embed_query
-from petra.prompt import build_context, clean_answer, messages
+from petra.prompt import build_context, clean_answer, is_abstention, messages
 from petra.types import Answer, PathStep, Source
 
 TOP_K = 4
@@ -25,8 +25,9 @@ def answer(question: str, as_of: str | None = None) -> Answer:
     retrieval_ms = (time.perf_counter() - t0) * 1000
     hits = hits[:used]
     r = llm.complete(messages(question, context), system=SYSTEM)
+    text = clean_answer(r.text)
     return Answer(
-        text=clean_answer(r.text),
+        text=text,
         path=[PathStep(kind="passage", id=c.id, label=f"similarity {s:.3f}") for c, s in hits],
         sources=[Source(url=c.url, title=c.title, publisher=c.publisher, date=c.date, text=c.text,
                         passage_id=c.id) for c, _ in hits],
@@ -34,5 +35,5 @@ def answer(question: str, as_of: str | None = None) -> Answer:
         completion_tokens=r.completion_tokens,
         retrieval_ms=round(retrieval_ms, 1),
         llm_ms=r.llm_ms,
-        abstained=False,
+        abstained=is_abstention(text),
     )

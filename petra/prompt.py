@@ -71,6 +71,11 @@ def messages(question: str, context: str) -> list[dict]:
     ]
 
 
+def is_abstention(text: str) -> bool:
+    """True when an answer is the shared null answer (with or without its full stop). Same rule for every system."""
+    return (text or "").strip().rstrip(".").lower() == NULL_ANSWER.rstrip(".").lower()
+
+
 def clean_answer(text: str) -> str:
     """First non-empty line of the model output (the format asks for one line)."""
     for line in (text or "").splitlines():

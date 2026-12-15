@@ -60,11 +60,24 @@ def done_ids(path: Path) -> set[str]:
     return {json.loads(line)["id"] for line in path.open(encoding="utf-8") if line.strip()}
 
 
-def run(system: str, split: str, n: int | None, rid: str | None = None) -> Path:
+def load_questions(split: str, n: int | None, ids_file: str | None) -> list[dict]:
+    """The split's questions, or exactly the ids listed in `ids_file` (JSON with an "ids" list)."""
+    questions = load_split(split, None if ids_file else n)
+    if ids_file:
+        wanted = json.loads(Path(ids_file).read_text(encoding="utf-8"))["ids"]
+        byid = {q["id"]: q for q in questions}
+        missing = [i for i in wanted if i not in byid]
+        if missing:
+            raise SystemExit(f"{ids_file}: ids not in the {split} split: {missing[:5]}")
+        questions = [byid[i] for i in wanted]
+    return questions
+
+
+def run(system: str, split: str, n: int | None, rid: str | None = None, ids_file: str | None = None) -> Path:
     rid = rid or run_id(split)
     path = answers_path(rid, system)
     path.parent.mkdir(parents=True, exist_ok=True)
-    questions = load_split(split, n)
+    questions = load_questions(split, n, ids_file)
     done = done_ids(path)
     todo = [q for q in questions if q["id"] not in done]
     log.info("%s on %s (%d questions): %d done, %d to go -> %s", system, split, len(questions),
@@ -113,6 +126,7 @@ def main() -> None:
     p.add_argument("--split", default="dev", choices=["dev", "test"])
     p.add_argument("--n", default=None, help="int, or 'all' for the whole split")
     p.add_argument("--run-id", default=None)
+    p.add_argument("--ids", default=None, help="JSON file with an \"ids\" list: run exactly these questions")
     args = p.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     for noisy in ("LiteLLM", "httpx", "sentence_transformers"):
@@ -120,8 +134,8 @@ def main() -> None:
     n = None if args.n in (None, "all") else int(args.n)
     systems = list(SYSTEMS) if args.system == "all" else [args.system]
     for s in systems:
-        path = run(s, args.split, n, args.run_id)
-        ids = {q["id"] for q in load_split(args.split, n)}
+        path = run(s, args.split, n, args.run_id, args.ids)
+        ids = {q["id"] for q in load_questions(args.split, n, args.ids)}
         print(f"\n{s} ({path}):")
         for k, v in summarize(path, ids).items():
             print(f"  {k:18} n={v['n']:3d} strict={v['strict']:.2f} official={v['official']:.2f} "

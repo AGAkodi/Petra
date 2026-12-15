@@ -22,3 +22,11 @@ def test_official_is_token_intersection():
     assert official_match("Google LLC", "Google")
     assert official_match("Sam Altman", "Sam Bankman-Fried")  # shares "sam": lenient by design
     assert not official_match("No", "Yes")
+
+
+def test_strict_folds_typographic_dashes_and_quotes():
+    # models write U+2011 non-breaking hyphens; the gold uses an ASCII hyphen
+    assert strict_match("Sam Bankman‑Fried", "Sam Bankman-Fried")
+    assert strict_match("Sam Bankman–Fried", "Sam Bankman-Fried")
+    assert strict_match("“Yes”", "Yes")
+    assert not strict_match("Sam Bankman‑Fried", "Sam Altman")

@@ -8,13 +8,17 @@ from __future__ import annotations
 
 import re
 import string
+import unicodedata
 
 _ARTICLES = re.compile(r"\b(a|an|the)\b")
-_PUNCT = str.maketrans("", "", string.punctuation + "‘’“”")
+# Models often write typographic dashes and quotes ("Bankman\u2011Fried"); NFKC does not fold them,
+# so they are dropped with the ASCII punctuation they stand for.
+_PUNCT = str.maketrans("", "", string.punctuation + "\u2010\u2011\u2012\u2013\u2014\u2015\u2212"
+                       "\u2018\u2019\u201c\u201d")
 
 
 def normalize(text: str) -> str:
-    t = (text or "").lower().translate(_PUNCT)
+    t = unicodedata.normalize("NFKC", text or "").lower().translate(_PUNCT)
     t = _ARTICLES.sub(" ", t)
     return " ".join(t.split())
 

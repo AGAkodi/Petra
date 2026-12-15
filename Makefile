@@ -25,9 +25,11 @@ HYDRADB_DIR   := .hydradb
 N ?= 300
 SYSTEM ?= all
 SPLIT ?= test
+IDS ?=
+EVAL_ARGS := --system $(SYSTEM) --split $(SPLIT) --n $(N) $(if $(IDS),--ids $(IDS))
 
 .PHONY: help setup hydradb-up hydradb-down hydradb-reset hydradb-logs smoke \
-        data splits index ingest eval report demo test
+        data splits index ingest eval report site demo test
 
 help: ## List targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  %-15s %s\n", $$1, $$2}'
@@ -101,14 +103,21 @@ ingest: .stamps/ingest-default ## SelfGraph ingest of all 609 articles into Hydr
 .stamps/ingest-default:
 	set -o pipefail; $(PY) -m petra.graph.ingest --namespace default --log results/ingest.jsonl --stamp $@ 2>&1 | tee -a results/ingest.log
 
-eval: index ## Run systems on a split and score. N= (300|all|20), SYSTEM= (all|baseline|graph_only|hybrid), SPLIT= (test|dev)
-	$(PY) -m petra.eval.run --system $(SYSTEM) --split $(SPLIT) --n $(N)
+# Graph systems need the ingested graph; the baseline only needs the index.
+EVAL_DEPS := index $(if $(filter baseline,$(SYSTEM)),,.stamps/ingest-default)
 
-report: ## Regenerate results/results.md from saved answers, no LLM calls (Phase 6)
-	@echo "not implemented yet (Phase 6)"; exit 1
+eval: $(EVAL_DEPS) ## Run systems and score. N= (300|all|20), SYSTEM= (all|baseline|graph_only|hybrid), SPLIT= (test|dev), IDS=file
+	$(PY) -m petra.eval.run $(EVAL_ARGS)
+	-$(PY) -m petra.eval.report --split $(SPLIT) > /dev/null && echo "wrote results/results.md"
 
-demo: ## Start the FTX case board (Phase 7)
-	@echo "not implemented yet (Phase 7)"; exit 1
+report: ## Regenerate results/results.md from saved answers, no LLM calls
+	$(PY) -m petra.eval.report --split $(SPLIT)
+
+site: ## Inline saved answers into site/index.html, no LLM calls
+	$(PY) -m petra.app.build_site
+
+demo: site ## Serve the case board at http://127.0.0.1:8000 (static page over saved answers)
+	$(PY) -m http.server 8000 --bind 127.0.0.1 --directory site
 
 test: ## Run pytest
 	$(PY) -m pytest -q
